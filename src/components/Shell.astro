@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/montserrat'
+import '../styles/base.css'
+import {sections,categories,phone,tel,address,img,url} from '../data/site'
+import {brands} from '../data/brands'
+import Button from './Button.astro'
+import Icon from './Icon.astro'
+import Form from './Form.astro'
+const {title,desc,home=false,crumbs=[],pic='hero',path=''}=Astro.props
+const absolute=(s:string)=>new URL(s,Astro.site).href
+const canonical=absolute(url(path))
+const links=(keys:string[])=>keys.map(k=>({path:k+'/',title:sections[k]}))
+const groups=[['Услуги',[...categories.slice(0,4),{path:'uslugi/',title:'Все услуги'}]],['Клиентам',links(['ceny','marki','avtozapchasti','kompleksnye-predlozheniya','business'])],['Компания',links(['o-kompanii','raboty','otzyvy','zapis'])]] as const
+---
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} — VILAR TECHNO</title><meta name="description" content={desc}/><meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#010111"/><link rel="icon" href={img('favicon')}/>
+<link rel="canonical" href={canonical}/>
+<meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><meta property="og:locale" content="ru_BY"/>
+<meta property="og:title" content={title+' — VILAR TECHNO'}/><meta property="og:description" content={desc}/><meta property="og:image" content={absolute(img(pic))}/>
+</head>
+<body class:list={{home}}>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header><a class="logo" href={url()}><img src={img('logo')} width="306" height="87" alt="VILAR TECHNO"/><small>Независимый концепт</small></a>
+<nav aria-label="Основное меню" id="nav">
+{Object.keys(sections).slice(0,5).map(k=><div><a href={url(k+'/')}>{sections[k]}</a>
+{(k==='uslugi'||k==='marki')&&<><button aria-label={'Раскрыть раздел «'+sections[k]+'»'} aria-expanded="false" aria-controls={'sub-'+k} data-sub><Icon name="chevron-down"/></button>
+<div class="dropdown" hidden id={'sub-'+k}>{(k==='uslugi'?categories:brands.slice(0,16)).map(x=><a href={url(x.path)}>{x.title}</a>)}<a href={url(k+'/')}>Все {sections[k].toLowerCase()}<Icon name="arrow-right"/></a></div></>}</div>)}
+<div class="mobile"><a href={url('zapis/')}>Записаться на сервис</a></div>
+</nav>
+<a href={tel} class="phone" aria-label={'Позвонить '+phone}><span>{phone}</span><Icon name="phone"/></a>
+<Button/><button class="mobile" data-menu aria-controls="nav" aria-expanded="false" aria-label="Меню"><Icon name="menu-2"/><Icon name="x"/></button>
+</header>
+<main id="content">
+{!home&&<nav aria-label="Хлебные крошки" class="wrap crumbs"><a href={url()}>Главная</a>{crumbs.map((c:any)=><a href={url(c.path)}>{c.title}</a>)}<span aria-current="page">{title}</span></nav>}
+<slot/>
+</main>
+<footer class="wrap">
+<div class="columns"><div><a href={url()} class="logo"><img src={img('logo')} loading="lazy" width="306" height="87" alt="VILAR TECHNO"/></a><strong>Автосервис, где всё понятно.</strong><p>Независимый дизайн-концепт. Официальный сайт мастерской — <a href="https://vilar.by/">vilar.by</a>.</p></div>
+{groups.map(([heading,items])=><div><strong>{heading}</strong>{items.map(x=><a href={url(x.path)}>{x.title}</a>)}</div>)}
+<div><a href={url('kontakty/')}><strong>Контакты</strong></a><a href={tel}>{phone}</a><p>{address}</p><Button/></div></div>
+<div class="legal"><span>© 2026 VILAR TECHNO</span>{links(['privacy','terms','requisites']).map(x=><a href={url(x.path)}>{x.title}</a>)}</div>
+<div class="word footer-word" aria-hidden="true">VILAR</div></footer>
+{['book','estimate'].map(k=><dialog id={k} aria-label={k==='book'?'Запись на сервис':'Расчёт стоимости'}><button class="close" aria-label="Закрыть"><Icon name="x"/></button><Form kind={k}/></dialog>)}
+<script>import '../client'</script>
+</body></html>

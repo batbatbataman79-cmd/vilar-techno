@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro'
+import {url} from '../data/site'
+const {href,label='Записаться на сервис',ghost=false,context='',type='book'}=Astro.props
+const cls='btn'+(ghost?' ghost':'')
+---
+{href?<a class={cls} href={href.startsWith('http')?href:url(href)}>{label}<Icon name="arrow-right"/></a>:<button class={cls} type="button" data-open={type} data-context={context}>{label}{!ghost&&<Icon name="arrow-right"/>}</button>}
