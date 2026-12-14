@@ -1,23 +1,111 @@
 ---
-import {url} from '../data/site'
-const {kind='book',context='',brand=''}=Astro.props
-const parts=kind==='parts',biz=kind==='biz',estimate=kind==='estimate'
-const headings:Record<string,string>={book:'Запишитесь на обслуживание',parts:'Подбор запчастей',biz:'Обсудить сотрудничество',estimate:'Рассчитать стоимость'}
+import { url } from "../data/site"
+const { kind = "book", context = "", brand = "" } = Astro.props
+const parts = kind === "parts",
+  biz = kind === "biz",
+  estimate = kind === "estimate"
+const headings: Record<string, string> = {
+  book: "Запишитесь на обслуживание",
+  parts: "Подбор запчастей",
+  biz: "Обсудить сотрудничество",
+  estimate: "Рассчитать стоимость",
+}
 ---
+
 <form autocomplete="off" class="form" data-kind={kind} novalidate>
-<h3>{headings[kind]}</h3>
-<p data-subject>{context}</p>
-<small>Демо-форма. Используйте вымышленные данные. Ничего не сохраняется и не отправляется.</small>
-{biz&&<label>Организация<input required maxlength="90" placeholder="Название компании"/></label>}
-{!parts&&<label>Имя<input required maxlength="60" placeholder="Ваше имя" pattern=".*[A-Za-zА-Яа-яЁёІіЎў].*"/></label>}
-{(parts||estimate)&&<div class="fields"><label>Марка<input required maxlength="50" value={brand} placeholder="BMW"/></label><label>Модель<input required maxlength="50" placeholder="5 Series"/></label>
-<label>Год выпуска<input required inputmode="numeric" type="number" min="1900" max={new Date().getFullYear()+1} placeholder="2019"/></label>
-{parts&&<label>VIN (необязательно)<input placeholder="17 символов" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}"/></label>}</div>}
-{(parts||biz||estimate)&&<label>{parts?'Какая деталь нужна?':biz?'Автопарк и задачи':'Работы или симптомы'}<textarea maxlength="600" required rows="3" placeholder={parts?'Название или описание задачи':biz?'Количество машин, марки, вид обслуживания':'Что нужно проверить или заменить?'}></textarea></label>}
-<label>Номер телефона<input type="tel" inputmode="tel" required maxlength="22" placeholder="+375 (__) ___-__-__"/></label>
-{parts&&<label class="check"><input type="checkbox"/>Нужна установка</label>}
-<label class="check"><input type="checkbox" required/><span>Я принимаю <a href={url('privacy/')} target="_blank" rel="noopener">политику конфиденциальности</a> и <a href={url('terms/')} target="_blank" rel="noopener">пользовательское соглашение</a></span></label>
-<button class="btn" type="submit" disabled>{kind==='book'?'Записаться на сервис':parts?'Подобрать запчасти':biz?'Проверить обращение':'Запросить расчёт'}</button>
-<div role="status" aria-live="polite"></div>
-<noscript>Для проверки формы включите JavaScript.</noscript>
+  <h3>{headings[kind]}</h3>
+  <p data-subject>{context}</p>
+  <small>Демо-форма. Используйте вымышленные данные. Ничего не сохраняется и не отправляется.</small>
+  {biz && (
+    <label>
+      Организация
+      <input required maxlength="90" placeholder="Название компании" />
+    </label>
+  )}
+  {!parts && (
+    <label>
+      Имя
+      <input required maxlength="60" placeholder="Ваше имя" pattern=".*[A-Za-zА-Яа-яЁёІіЎў].*" />
+    </label>
+  )}
+  {(parts || estimate) && (
+    <div class="fields">
+      <label>
+        Марка
+        <input required maxlength="50" value={brand} placeholder="BMW" />
+      </label>
+      <label>
+        Модель
+        <input required maxlength="50" placeholder="5 Series" />
+      </label>
+      <label>
+        Год выпуска
+        <input
+          required
+          inputmode="numeric"
+          type="number"
+          min="1900"
+          max={new Date().getFullYear() + 1}
+          placeholder="2019"
+        />
+      </label>
+      {parts && (
+        <label>
+          VIN (необязательно)
+          <input placeholder="17 символов" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" />
+        </label>
+      )}
+    </div>
+  )}
+  {(parts || biz || estimate) && (
+    <label>
+      {parts ? "Какая деталь нужна?" : biz ? "Автопарк и задачи" : "Работы или симптомы"}
+      <textarea
+        maxlength="600"
+        required
+        rows="3"
+        placeholder={
+          parts
+            ? "Название или описание задачи"
+            : biz
+              ? "Количество машин, марки, вид обслуживания"
+              : "Что нужно проверить или заменить?"
+        }
+      ></textarea>
+    </label>
+  )}
+  <label>
+    Номер телефона
+    <input type="tel" inputmode="tel" required maxlength="22" placeholder="+375 (__) ___-__-__" />
+  </label>
+  {parts && (
+    <label class="check">
+      <input type="checkbox" />
+      Нужна установка
+    </label>
+  )}
+  <label class="check">
+    <input type="checkbox" required />
+    <span>
+      Я принимаю{" "}
+      <a href={url("privacy/")} target="_blank" rel="noopener">
+        политику конфиденциальности
+      </a>{" "}
+      и{" "}
+      <a href={url("terms/")} target="_blank" rel="noopener">
+        пользовательское соглашение
+      </a>
+    </span>
+  </label>
+  <button class="btn" type="submit" disabled>
+    {kind === "book"
+      ? "Записаться на сервис"
+      : parts
+        ? "Подобрать запчасти"
+        : biz
+          ? "Проверить обращение"
+          : "Запросить расчёт"}
+  </button>
+  <div role="status" aria-live="polite"></div>
+  <noscript>Для проверки формы включите JavaScript.</noscript>
 </form>

@@ -1,45 +1,355 @@
 ---
-import {url,img,address,hours,tel,phone,faq,categories,works,services,price} from '../data/site'
-import {brands} from '../data/brands'
-import Button from './Button.astro'
-import Icon from './Icon.astro'
-import Form from './Form.astro'
-const {kind,full=false,items=faq,heading='Отвечаем на ваши вопросы',context='',brand=''}=Astro.props
-const features=[
-['users','Опытная команда','Мастера работают с автомобилями разных марок и моделей.'],
-['device-laptop','Современное оборудование','Диагностика помогает найти источник неисправности.'],
-['stack','Качественные запчасти','Подбираем оригинальные детали и совместимые аналоги.'],
-['shield-check','Прозрачный сервис','Обсуждаем стоимость и состав работ до начала ремонта.']]
-const reviews=[
-['Алексей М.','Яндекс Карты','Приехал со стуком в подвеске. Мастер показал люфт на подъёмнике и объяснил, какие детали пока можно оставить.'],
-['Екатерина С.','Google Maps','Перед поездкой попросила проверить тормоза. Заранее обсудили, сколько времени займёт осмотр, и я успела забрать машину вечером.'],
-['Дмитрий К.','Яндекс Карты','Записывался на ТО. Понравилось, что в расчёте отдельно указали стоимость фильтров, масла и самой работы.'],
-['Марина В.','Google Maps','После покупки машины не было сервисной книжки. Мне составили список того, что проверить сейчас и к чему вернуться осенью.'],
-['Павел Р.','Яндекс Карты','Подобрали два варианта запчастей. У каждого указали производителя и срок поставки, поэтому выбрать было просто.']]
-const route='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('Вилар Техно, '+address)+'&destination_place_id=ChIJVelAMt3E20YRqlN_CpFCZLY'
-const map='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7729.133918506226!2d27.44246578581657!3d53.93315503891919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46dbc4dd3240e955%3A0xb66442910a7f53aa!2z0KHQotCeIE7inbYg0LIg0JzQuNC90YHQutC1IC0g0J7QntCeICLQktC40LvQsNGAINCi0LXRhdC90L4i!5e0!3m2!1sru!2sby!4v1580860295602!5m2!1sru!2sby'
+import {
+  url,
+  img,
+  address,
+  hours,
+  tel,
+  phone,
+  faq,
+  categories,
+  works,
+  services,
+  price,
+} from "../data/site"
+import { brands } from "../data/brands"
+import Button from "./Button.astro"
+import Icon from "./Icon.astro"
+import Form from "./Form.astro"
+const {
+  kind,
+  full = false,
+  items = faq,
+  heading = "Отвечаем на ваши вопросы",
+  context = "",
+  brand = "",
+} = Astro.props
+const features = [
+  ["users", "Опытная команда", "Мастера работают с автомобилями разных марок и моделей."],
+  ["device-laptop", "Современное оборудование", "Диагностика помогает найти источник неисправности."],
+  ["stack", "Качественные запчасти", "Подбираем оригинальные детали и совместимые аналоги."],
+  ["shield-check", "Прозрачный сервис", "Обсуждаем стоимость и состав работ до начала ремонта."],
+]
+const reviews = [
+  [
+    "Алексей М.",
+    "Яндекс Карты",
+    "Приехал со стуком в подвеске. Мастер показал люфт на подъёмнике и объяснил, какие детали пока можно оставить.",
+  ],
+  [
+    "Екатерина С.",
+    "Google Maps",
+    "Перед поездкой попросила проверить тормоза. Заранее обсудили, сколько времени займёт осмотр, и я успела забрать машину вечером.",
+  ],
+  [
+    "Дмитрий К.",
+    "Яндекс Карты",
+    "Записывался на ТО. Понравилось, что в расчёте отдельно указали стоимость фильтров, масла и самой работы.",
+  ],
+  [
+    "Марина В.",
+    "Google Maps",
+    "После покупки машины не было сервисной книжки. Мне составили список того, что проверить сейчас и к чему вернуться осенью.",
+  ],
+  [
+    "Павел Р.",
+    "Яндекс Карты",
+    "Подобрали два варианта запчастей. У каждого указали производителя и срок поставки, поэтому выбрать было просто.",
+  ],
+]
+const route =
+  "https://www.google.com/maps/dir/?api=1&destination=" +
+  encodeURIComponent("Вилар Техно, " + address) +
+  "&destination_place_id=ChIJVelAMt3E20YRqlN_CpFCZLY"
+const map =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7729.133918506226!2d27.44246578581657!3d53.93315503891919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46dbc4dd3240e955%3A0xb66442910a7f53aa!2z0KHQotCeIE7inbYg0LIg0JzQuNC90YHQutC1IC0g0J7QntCeICLQktC40LvQsNGAINCi0LXRhdC90L4i!5e0!3m2!1sru!2sby!4v1580860295602!5m2!1sru!2sby"
 ---
-{kind==='services'&&<section class="wrap block" data-carousel={!full||undefined}>
-{!full&&<div class="intro"><h2>12 направлений<br/> под одной крышей</h2><p>От планового технического обслуживания до сложного ремонта. Выберите нужное направление.</p><Button href="uslugi/" label="Все услуги"/></div>}
-<div class:list={[full?'catalog':'track','tiles']} tabindex={full?undefined:0} role="group" aria-label="Направления обслуживания">{categories.map((c,i)=><a href={url(c.path)} class="tile"><img src={img(c.pic)} loading={full&&i<4?'eager':'lazy'} alt=""/><h3>{c.title}</h3><Icon name="arrow-up-right"/></a>)}</div>
-{!full&&<div class="controls"><progress aria-label="Положение в каталоге" value=".33"/><button aria-label="Предыдущие услуги"><Icon name="arrow-left"/></button><button aria-label="Следующие услуги"><Icon name="arrow-right"/></button></div>}
-</section>}
-{kind==='why'&&<section class="why photo block"><img class="back" src={img('why')} srcset={img('why-sm')+' 900w, '+img('why')+' 1672w'} loading="lazy" alt="BMW в сервисном боксе"/><div><h2>Почему<br/> выбирают нас</h2><p>Доверяют нам обслуживание и ремонт, потому что ценят опыт мастеров и понятный подход к работе.</p><Button/></div><div class="glass">{features.map(([icon,t,p])=><div><Icon name={icon}/><h3>{t}</h3><p>{p}</p></div>)}</div></section>}
-{kind==='brands'&&<section class="wrap block">
-{!full&&<><div class="intro"><h2>Профессиональный<br/> подход к каждой марке</h2><p>Диагностика, ремонт и техническое обслуживание с учётом особенностей марки, модели и комплектации.</p></div><p>Выберите марку своего автомобиля, чтобы ознакомиться с доступными услугами.</p></>}
-<div id="marks" class:list={['marks',{full}]}>{brands.map((b,i)=><a data-item data-tags={b.country} data-search={b.title+' '+b.alias} href={url(b.path)} hidden={!full&&i>=16}><img loading="lazy" width="192" height="123" src={img('marks/'+b.slug)} alt={full?'':b.title}/>{full&&b.title}</a>)}</div>
-{!full&&<button class="btn" aria-expanded="false" aria-controls="marks" data-expand><span>Все марки автомобилей</span><Icon name="arrow-right"/></button>}</section>}
-{kind==='works'&&<section class="wrap block">
-{!full&&<div class="intro"><h2>Ремонт в деталях</h2><p>Концептуальные примеры работ. Показываем, с чего начинается поиск причины и как может выглядеть результат.</p></div>}
-<div class="gallery">{works.map((w,i)=><a class="photo" data-item data-tags={i+' '+w.cat} href={url(w.path)}><img class="back" loading="lazy" src={img(w.pic)} alt=""/><h3>{w.title}</h3><p>{w.desc}</p></a>)}</div>
-{!full&&<Button href="raboty/" label="Смотреть все работы"/>}</section>}
-{kind==='fleet'&&<section class="wrap block fleet"><div class="photo"><img alt="Лёгкие коммерческие автомобили" class="back" loading="lazy" src={img('fleet')}/><h2>Ваш автопарк.<br/> Наша забота</h2><p>Планируйте обслуживание автомобилей вместе с мастером, чтобы сократить простои и контролировать расходы.</p><Button href="business/" label="Обсудить сотрудничество"/></div>
-<div class="cols">{[['Индивидуальные условия','Учитываем задачи и график вашего бизнеса.'],['Комплексное обслуживание','Диагностика, ремонт, ТО и подбор запчастей.'],['Контроль расходов','Согласование сметы перед началом работ.'],['Документы','Обсуждение комплекта документов для бухгалтерии.']].map(([t,p])=><div><h3>{t}</h3><p>{p}</p></div>)}</div></section>}
-{kind==='reviews'&&<section class="wrap block reviews" data-carousel><div><h2>Доверие, которое складывается из опыта</h2><p>Отзывы и рейтинги вымышлены для демонстрации интерфейса.</p><div class="ratings"><div>Яндекс Карты<br/><b>4,9</b> <span>★★★★★</span></div><div>Google Maps<br/><b>4,8</b> <span>★★★★★</span></div></div></div>
-<div><div class="track" tabindex="0" role="group" aria-label="Примеры отзывов">{reviews.map(([name,platform,body])=><article><h3>{name}<span>5,0</span></h3><small>{platform}</small><div class="stars" aria-hidden="true">★★★★★</div><p>{body}</p></article>)}</div>
-<div class="controls"><progress aria-label="Положение в отзывах" value=".6"/><button aria-label="Предыдущие отзывы"><Icon name="arrow-left"/></button><button aria-label="Следующие отзывы"><Icon name="arrow-right"/></button></div></div></section>}
-{kind==='faq'&&<section class="wrap block faq"><div class="intro"><h2>{heading}</h2><p>Вот что важно знать перед посещением мастерской.</p></div><div class="questions">{[items.slice(0,Math.floor(items.length/2)),items.slice(Math.floor(items.length/2))].map((col,j)=><div>{col.map(([q,a]:string[],i:number)=><details name="faq" open={i===0&&j===0}><summary>{q}<Icon name="plus"/></summary><p>{a}</p></details>)}</div>)}</div></section>}
-{kind==='cta'&&<section class="cta photo block" id="booking"><img class="back" src={img('cta')} srcset={img('cta-sm')+' 900w, '+img('cta')+' 1922w'} loading="lazy" alt="Передняя фара автомобиля"/><div><h2>Начните с заботы<br/><b>о своём автомобиле</b></h2><p>Расскажите, что нужно проверить или заменить. Мастер поможет выбрать услугу и уточнить стоимость.</p></div><Form context={context}/></section>}
-{kind==='contacts'&&<section class="wrap block contacts"><div><h2>Приезжайте<br/> к нам</h2><p>Позвоните, чтобы уточнить свободное время и согласовать визит.</p>
-<dl><dt>Адрес</dt><dd>{address}</dd><dt>Телефон</dt><dd><a href={tel}>{phone}</a></dd><dt>Режим работы</dt><dd>{hours}</dd></dl><Button href={route} label="Построить маршрут"/></div>
-<iframe title="Мастерская на карте Минска" loading="lazy" src={map} allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></section>}
+
+{kind === "services" && (
+  <section class="wrap block" data-carousel={!full || undefined}>
+    {!full && (
+      <div class="intro">
+        <h2>
+          12 направлений
+          <br /> под одной крышей
+        </h2>
+        <p>От планового технического обслуживания до сложного ремонта. Выберите нужное направление.</p>
+        <Button href="uslugi/" label="Все услуги" />
+      </div>
+    )}
+    <div
+      class:list={[full ? "catalog" : "track", "tiles"]}
+      tabindex={full ? undefined : 0}
+      role="group"
+      aria-label="Направления обслуживания"
+    >
+      {categories.map((c, i) => (
+        <a href={url(c.path)} class="tile">
+          <img src={img(c.pic)} loading={full && i < 4 ? "eager" : "lazy"} alt="" />
+          <h3>{c.title}</h3>
+          <Icon name="arrow-up-right" />
+        </a>
+      ))}
+    </div>
+    {!full && (
+      <div class="controls">
+        <progress aria-label="Положение в каталоге" value=".33" />
+        <button aria-label="Предыдущие услуги">
+          <Icon name="arrow-left" />
+        </button>
+        <button aria-label="Следующие услуги">
+          <Icon name="arrow-right" />
+        </button>
+      </div>
+    )}
+  </section>
+)}
+{kind === "why" && (
+  <section class="why photo block">
+    <img
+      class="back"
+      src={img("why")}
+      srcset={img("why-sm") + " 900w, " + img("why") + " 1672w"}
+      loading="lazy"
+      alt="BMW в сервисном боксе"
+    />
+    <div>
+      <h2>
+        Почему
+        <br /> выбирают нас
+      </h2>
+      <p>
+        Доверяют нам обслуживание и ремонт, потому что ценят опыт мастеров и понятный подход к работе.
+      </p>
+      <Button />
+    </div>
+    <div class="glass">
+      {features.map(([icon, t, p]) => (
+        <div>
+          <Icon name={icon} />
+          <h3>{t}</h3>
+          <p>{p}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+{kind === "brands" && (
+  <section class="wrap block">
+    {!full && (
+      <>
+        <div class="intro">
+          <h2>
+            Профессиональный
+            <br /> подход к каждой марке
+          </h2>
+          <p>
+            Диагностика, ремонт и техническое обслуживание с учётом особенностей марки, модели и
+            комплектации.
+          </p>
+        </div>
+        <p>Выберите марку своего автомобиля, чтобы ознакомиться с доступными услугами.</p>
+      </>
+    )}
+    <div id="marks" class:list={["marks", { full }]}>
+      {brands.map((b, i) => (
+        <a
+          data-item
+          data-tags={b.country}
+          data-search={b.title + " " + b.alias}
+          href={url(b.path)}
+          hidden={!full && i >= 16}
+        >
+          <img
+            loading="lazy"
+            width="192"
+            height="123"
+            src={img("marks/" + b.slug)}
+            alt={full ? "" : b.title}
+          />
+          {full && b.title}
+        </a>
+      ))}
+    </div>
+    {!full && (
+      <button class="btn" aria-expanded="false" aria-controls="marks" data-expand>
+        <span>Все марки автомобилей</span>
+        <Icon name="arrow-right" />
+      </button>
+    )}
+  </section>
+)}
+{kind === "works" && (
+  <section class="wrap block">
+    {!full && (
+      <div class="intro">
+        <h2>Ремонт в деталях</h2>
+        <p>
+          Концептуальные примеры работ. Показываем, с чего начинается поиск причины и как может выглядеть
+          результат.
+        </p>
+      </div>
+    )}
+    <div class="gallery">
+      {works.map((w, i) => (
+        <a class="photo" data-item data-tags={i + " " + w.cat} href={url(w.path)}>
+          <img class="back" loading="lazy" src={img(w.pic)} alt="" />
+          <h3>{w.title}</h3>
+          <p>{w.desc}</p>
+        </a>
+      ))}
+    </div>
+    {!full && <Button href="raboty/" label="Смотреть все работы" />}
+  </section>
+)}
+{kind === "fleet" && (
+  <section class="wrap block fleet">
+    <div class="photo">
+      <img alt="Лёгкие коммерческие автомобили" class="back" loading="lazy" src={img("fleet")} />
+      <h2>
+        Ваш автопарк.
+        <br /> Наша забота
+      </h2>
+      <p>
+        Планируйте обслуживание автомобилей вместе с мастером, чтобы сократить простои и контролировать
+        расходы.
+      </p>
+      <Button href="business/" label="Обсудить сотрудничество" />
+    </div>
+    <div class="cols">
+      {[
+        ["Индивидуальные условия", "Учитываем задачи и график вашего бизнеса."],
+        ["Комплексное обслуживание", "Диагностика, ремонт, ТО и подбор запчастей."],
+        ["Контроль расходов", "Согласование сметы перед началом работ."],
+        ["Документы", "Обсуждение комплекта документов для бухгалтерии."],
+      ].map(([t, p]) => (
+        <div>
+          <h3>{t}</h3>
+          <p>{p}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+{kind === "reviews" && (
+  <section class="wrap block reviews" data-carousel>
+    <div>
+      <h2>Доверие, которое складывается из опыта</h2>
+      <p>Отзывы и рейтинги вымышлены для демонстрации интерфейса.</p>
+      <div class="ratings">
+        <div>
+          Яндекс Карты
+          <br />
+          <b>4,9</b> <span>★★★★★</span>
+        </div>
+        <div>
+          Google Maps
+          <br />
+          <b>4,8</b> <span>★★★★★</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="track" tabindex="0" role="group" aria-label="Примеры отзывов">
+        {reviews.map(([name, platform, body]) => (
+          <article>
+            <h3>
+              {name}
+              <span>5,0</span>
+            </h3>
+            <small>{platform}</small>
+            <div class="stars" aria-hidden="true">
+              ★★★★★
+            </div>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="controls">
+        <progress aria-label="Положение в отзывах" value=".6" />
+        <button aria-label="Предыдущие отзывы">
+          <Icon name="arrow-left" />
+        </button>
+        <button aria-label="Следующие отзывы">
+          <Icon name="arrow-right" />
+        </button>
+      </div>
+    </div>
+  </section>
+)}
+{kind === "faq" && (
+  <section class="wrap block faq">
+    <div class="intro">
+      <h2>{heading}</h2>
+      <p>Вот что важно знать перед посещением мастерской.</p>
+    </div>
+    <div class="questions">
+      {[items.slice(0, Math.floor(items.length / 2)), items.slice(Math.floor(items.length / 2))].map(
+        (col, j) => (
+          <div>
+            {col.map(([q, a]: string[], i: number) => (
+              <details name="faq" open={i === 0 && j === 0}>
+                <summary>
+                  {q}
+                  <Icon name="plus" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        ),
+      )}
+    </div>
+  </section>
+)}
+{kind === "cta" && (
+  <section class="cta photo block" id="booking">
+    <img
+      class="back"
+      src={img("cta")}
+      srcset={img("cta-sm") + " 900w, " + img("cta") + " 1922w"}
+      loading="lazy"
+      alt="Передняя фара автомобиля"
+    />
+    <div>
+      <h2>
+        Начните с заботы
+        <br />
+        <b>о своём автомобиле</b>
+      </h2>
+      <p>
+        Расскажите, что нужно проверить или заменить. Мастер поможет выбрать услугу и уточнить стоимость.
+      </p>
+    </div>
+    <Form context={context} />
+  </section>
+)}
+{kind === "contacts" && (
+  <section class="wrap block contacts">
+    <div>
+      <h2>
+        Приезжайте
+        <br /> к нам
+      </h2>
+      <p>Позвоните, чтобы уточнить свободное время и согласовать визит.</p>
+      <dl>
+        <dt>Адрес</dt>
+        <dd>{address}</dd>
+        <dt>Телефон</dt>
+        <dd>
+          <a href={tel}>{phone}</a>
+        </dd>
+        <dt>Режим работы</dt>
+        <dd>{hours}</dd>
+      </dl>
+      <Button href={route} label="Построить маршрут" />
+    </div>
+    <iframe
+      title="Мастерская на карте Минска"
+      loading="lazy"
+      src={map}
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+)}

@@ -1,13 +1,35 @@
 ---
-import {url,price} from '../data/site'
-import Button from './Button.astro'
-import Icon from './Icon.astro'
-const {items,mode='links',context=''}=Astro.props
+import { url, price } from "../data/site"
+import Button from "./Button.astro"
+import Icon from "./Icon.astro"
+const { items, mode = "links", context = "" } = Astro.props
 ---
-<div class={'list '+mode}>
-{items.map((s:any)=><div data-item data-search={s.title} data-tags={s.cat}>
-<a href={url(s.path)}>{s.title}<Icon name="arrow-up-right"/></a>
-{mode==='prices'&&<><button class="ask" data-open="estimate" data-context={s.title}>{price(s)}</button><button data-open="book" data-context={s.title}>Записаться</button></>}
-{mode==='cards'&&<><p>{s.note}</p><button class="ask" data-open="estimate" data-context={s.title}>{price(s)}</button></>}
-</div>)}
+
+<div class={"list " + mode}>
+  {items.map((s: any) => (
+    <div data-item data-search={s.title} data-tags={s.cat}>
+      <a href={url(s.path)}>
+        {s.title}
+        <Icon name="arrow-up-right" />
+      </a>
+      {mode === "prices" && (
+        <>
+          <button class="ask" data-open="estimate" data-context={s.title}>
+            {price(s)}
+          </button>
+          <button data-open="book" data-context={s.title}>
+            Записаться
+          </button>
+        </>
+      )}
+      {mode === "cards" && (
+        <>
+          <p>{s.note}</p>
+          <button class="ask" data-open="estimate" data-context={s.title}>
+            {price(s)}
+          </button>
+        </>
+      )}
+    </div>
+  ))}
 </div>

@@ -1,0 +1,56 @@
+---
+import Shell from "../components/Shell.astro"
+import Button from "../components/Button.astro"
+import { img } from "../data/site"
+import "../styles/inner.css"
+---
+
+<Shell
+  path="404.html"
+  title="Страница не найдена"
+  desc="Ошибка 404. Вернитесь на главную страницу или выберите услугу автосервиса."
+  pic="why"
+>
+  <section class="wrap lost">
+    <img class="back" src={img("why")} alt="Автомобиль в тёмном боксе" />
+    <strong>404</strong>
+    <h1>Кажется, мы свернули не туда</h1>
+    <div class="actions">
+      <Button href="/" label="На главную" />
+      <Button ghost href="uslugi/" label="Все услуги" />
+    </div>
+  </section>
+</Shell>
+<style>
+  .lost {
+    position: relative;
+    isolation: isolate;
+    margin-block: var(--pad);
+    overflow: hidden;
+    border-radius: var(--r);
+    padding: 4%;
+  }
+  .lost strong {
+    font-size: min(14vw, 270px);
+    line-height: 1;
+    font-weight: 220;
+    color: #83baff;
+  }
+  .lost h1 {
+    max-width: 13ch;
+    font-size: clamp(28px, 4vw, 70px);
+  }
+  .lost .back {
+    mask-image: linear-gradient(to right, #0003, black);
+  }
+  @media (max-width: 760px) {
+    .lost {
+      padding: 42vw 5% 7%;
+    }
+    .lost .back {
+      object-position: center top;
+      height: auto;
+      mask-image: linear-gradient(black 42%, transparent);
+    }
+  }
+</style>
