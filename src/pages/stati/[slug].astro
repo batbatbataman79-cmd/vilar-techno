@@ -1,0 +1,57 @@
+---
+import Shell from "../../components/Shell.astro"
+import Articles from "../../components/Articles.astro"
+import Icon from "../../components/Icon.astro"
+import { articles, type Article } from "../../data/articles"
+import { img, url } from "../../data/site"
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }))
+}
+const { article: a }: { article: Article } = Astro.props
+---
+
+<Shell {...a} article={a} current={a.topic} crumbs={[{ title: "Статьи", path: "stati/" }]}>
+  <article class="wrap journal">
+    <div class="story-cover">
+      <img src={img(a.pic)} alt={a.alt} fetchpriority="high" />
+      <div class="byline">
+        {a.topic} <time datetime={a.date}>14 декабря 2026</time>
+      </div>
+      <h1>{a.title}</h1>
+    </div>
+    <div class="reading">
+      <aside>
+        <nav aria-label="Содержание статьи">
+          <strong>В статье</strong>
+          {a.sections.map(([title], i) => (
+            <a href={"#part-" + (i + 1)}>{title}</a>
+          ))}
+        </nav>
+        <a class="related" href={url(a.servicePath)}>
+          {a.service}
+          <Icon name="arrow-up-right" />
+        </a>
+      </aside>
+      <div>
+        <p class="lead">{a.lead}</p>
+        {a.sections.map(([title, ...copy], i) => (
+          <section id={"part-" + (i + 1)}>
+            <h2>{title}</h2>
+            {copy.map((text) => (
+              <p>{text}</p>
+            ))}
+          </section>
+        ))}
+        <div class="sources">
+          <strong>По теме</strong>
+          <a href={a.href}>{a.source}</a>
+          {a.extra && <a href={a.extra.href}>{a.extra.title}</a>}
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="wrap journal">
+    <h2>Читайте также</h2>
+    <Articles exclude={a.slug} />
+  </section>
+</Shell>

@@ -1,0 +1,23 @@
+---
+import { articles } from "../data/articles"
+import { img, url } from "../data/site"
+import Icon from "./Icon.astro"
+import "../styles/articles.css"
+const { exclude } = Astro.props
+---
+
+<div class="stories">
+  {articles
+    .filter((a) => a.slug !== exclude)
+    .map((a, i) => (
+      <a class="story" href={url(a.path)}>
+        <img loading={i || exclude ? "lazy" : "eager"} src={img(a.pic)} alt="" />
+        <div>
+          <div class="byline">{a.topic}</div>
+          <h2>{a.title}</h2>
+          <p>{a.desc}</p>
+        </div>
+        <Icon name="arrow-up-right" />
+      </a>
+    ))}
+</div>

@@ -23,6 +23,24 @@ all("main section h2").forEach((el) => {
 })
 const menu = all("[data-menu]")[0],
   nav = document.querySelector("#nav")!
+const header = document.querySelector("header")!
+let lastY = 0
+function trackHeader() {
+  const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight))
+  header.classList.toggle("scrolled", y > 4)
+  if (y <= header.offsetHeight || Math.abs(y - lastY) >= 7) {
+    header.classList.toggle(
+      "retracted",
+      y > header.offsetHeight &&
+        y > lastY &&
+        !header.querySelector('[aria-expanded="true"], :focus-visible'),
+    )
+    lastY = y
+  }
+}
+window.addEventListener("scroll", trackHeader, { passive: true })
+header.addEventListener("focusin", () => header.classList.remove("retracted"))
+trackHeader()
 function toggle(trigger: HTMLElement, open: boolean) {
   const panel = document.getElementById(trigger.getAttribute("aria-controls")!)!
   trigger.setAttribute("aria-expanded", String(open))

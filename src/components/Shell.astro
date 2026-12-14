@@ -15,14 +15,17 @@ const {
   crumbs = [],
   pic = "hero",
   path = "",
+  article,
 } = Astro.props
+const menuKeys = ["uslugi", "ceny", "marki", "stati", "o-kompanii", "kontakty"]
+const labels: Record<string, string> = { ...sections, stati: "Статьи" }
 const absolute = (s: string) => new URL(s, Astro.site).href
 const canonical = absolute(url(path))
-const links = (keys: string[]) => keys.map((k) => ({ path: k + "/", title: sections[k] }))
+const links = (keys: string[]) => keys.map((k) => ({ path: k + "/", title: labels[k] }))
 const groups = [
   ["Услуги", [...categories.slice(0, 4), { path: "uslugi/", title: "Все услуги" }]],
   ["Клиентам", links(["ceny", "marki", "avtozapchasti", "kompleksnye-predlozheniya", "business"])],
-  ["Компания", links(["o-kompanii", "raboty", "otzyvy", "zapis"])],
+  ["Компания", links(["o-kompanii", "raboty", "stati", "otzyvy", "zapis"])],
 ] as const
 ---
 
@@ -38,7 +41,32 @@ const groups = [
     <link rel="icon" href={img("favicon")} />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.date} />
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: article.title,
+            datePublished: article.date,
+            inLanguage: "ru",
+            description: desc,
+            mainEntityOfPage: canonical,
+            articleSection: article.topic,
+            image: absolute(img(pic)),
+            author: {
+              "@type": "Organization",
+              name: "VILAR TECHNO — независимый концепт",
+              url: absolute(url()),
+            },
+          }).replaceAll("<", "\\u003c")}
+        />
+      </>
+    )}
     <meta property="og:locale" content="ru_BY" />
     <meta property="og:title" content={title + " — VILAR TECHNO"} />
     <meta property="og:description" content={desc} />
@@ -54,34 +82,34 @@ const groups = [
         <small>Независимый концепт</small>
       </a>
       <nav aria-label="Основное меню" id="nav">
-        {Object.keys(sections)
-          .slice(0, 5)
-          .map((k) => (
-            <div>
-              <a href={url(k + "/")}>{sections[k]}</a>
-              {(k === "uslugi" || k === "marki") && (
-                <>
-                  <button
-                    aria-label={"Раскрыть раздел «" + sections[k] + "»"}
-                    aria-expanded="false"
-                    aria-controls={"sub-" + k}
-                    data-sub
-                  >
-                    <Icon name="chevron-down" />
-                  </button>
-                  <div class="dropdown" hidden id={"sub-" + k}>
-                    {(k === "uslugi" ? categories : brands.slice(0, 16)).map((x) => (
-                      <a href={url(x.path)}>{x.title}</a>
-                    ))}
-                    <a href={url(k + "/")}>
-                      Все {sections[k].toLowerCase()}
-                      <Icon name="arrow-right" />
-                    </a>
-                  </div>
-                </>
-              )}
-            </div>
-          ))}
+        {menuKeys.map((k) => (
+          <div>
+            <a href={url(k + "/")} aria-current={path === k + "/" ? "page" : undefined}>
+              {labels[k]}
+            </a>
+            {(k === "uslugi" || k === "marki") && (
+              <>
+                <button
+                  aria-label={"Раскрыть раздел «" + sections[k] + "»"}
+                  aria-expanded="false"
+                  aria-controls={"sub-" + k}
+                  data-sub
+                >
+                  <Icon name="chevron-down" />
+                </button>
+                <div class="dropdown" hidden id={"sub-" + k}>
+                  {(k === "uslugi" ? categories : brands.slice(0, 16)).map((x) => (
+                    <a href={url(x.path)}>{x.title}</a>
+                  ))}
+                  <a href={url(k + "/")}>
+                    Все {sections[k].toLowerCase()}
+                    <Icon name="arrow-right" />
+                  </a>
+                </div>
+              </>
+            )}
+          </div>
+        ))}
         <div class="mobile">
           <a href={url("zapis/")}>Записаться на сервис</a>
         </div>
