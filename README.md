@@ -14,3 +14,7 @@
 - src/data/routes.ts и src/pages/[...path].astro — генерация маршрутов и композиция внутренних страниц. Form.astro и src/client.ts — формы и интерактивность. Legal.astro — проекты документов.
 - src/styles — переменные и адаптивы. Оригинальный логотип хранится в public/img/logo.webp. Фотографии оптимизированы в WebP, Montserrat и Tabler собираются локально.
 - После изменений проверьте затронутые сценарии из QA_REPORT.md. Соблюдайте DESIGN_SYSTEM.md. Сведения для подтверждения в CONTENT_VERIFICATION.md, дальнейшие шаги в DEPLOYMENT.md и SEO.md.
+
+## Демо
+
+[Открыть сайт](https://batbatbataman79-cmd.github.io/vilar-techno/) · [Структура](SITE_MAP.md) · [Результаты проверки](QA_REPORT.md) · [Публикация](DEPLOYMENT.md)
