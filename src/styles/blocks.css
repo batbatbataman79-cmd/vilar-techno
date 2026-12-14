@@ -80,3 +80,97 @@ details p{padding:0 6% 1.25em 0;font-size:.9em}
 .contacts dl{margin:1.1em 0 1.5em}
 .contacts dt{font-size:.84em;color:var(--muted)}
 .contacts dd:not(:last-child){border-bottom:1px solid var(--line);padding-bottom:.7em;margin-bottom:.7em}
+
+@media(min-width:1201px){
+.home .block:not(.benefits,.why,.cta,.parts,.fleet,.reviews,.contacts,.steps){padding-block:3.6%}
+.home .reviews{min-height:min(42vw,806px)}
+.home .contacts{padding-block:5%}
+}
+@media(max-width:1250px){
+.intro{gap:3%}
+.intro p{padding-left:3%}
+.tile{padding:1em}
+.tile h3{font-size:clamp(16px,1.56vw,21px)}
+.reviews article{padding:1em}
+}
+@media(max-width:1050px){
+.intro{flex-wrap:wrap;row-gap:1.35rem}
+.intro h2{flex:auto}
+.intro .btn{margin:0}
+.intro p{max-width:44%}
+.tile{flex-basis:calc((100% - var(--gap)*2)/3)}
+.tile h3{font-size:clamp(18px,2.1vw,22px)}
+.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+.why .glass{display:grid;grid-template-columns:1fr 1fr}
+.why .glass>div{padding:1.25em}
+.why .glass h3{max-width:none}
+.why{aspect-ratio:auto;padding:5%}
+.why .back{height:auto;mask-image:linear-gradient(black 68%,transparent)}
+.why>div:first-of-type{min-height:36vw}
+.gallery a{min-height:146px;padding:1.2em}
+.gallery h3{font-size:21px}
+.fleet>.photo p{max-width:47%;text-shadow:1px 1px 3px #000}
+.fleet .back{mask-image:linear-gradient(to right,transparent,black 45%)}
+.cols h3{font-size:1em}
+.cols>div{padding:0 1.4%}
+.reviews article{flex-basis:calc((100% - var(--gap))/2)}.reviews h2{font-size:clamp(23px,3.3vw,34px)}
+.ratings{flex-wrap:wrap;gap:12px}
+.questions{gap:3%}
+summary{font-size:1.02em}
+.cta{gap:14px}
+.cta h2{font-size:3.8vw}
+.cta>div{max-width:50%}
+.cta .form{min-width:330px}
+.cta .back{object-position:25% center;filter:brightness(.7)}
+.contacts{grid-template-columns:39% 1fr}
+}
+@media(max-width:760px){
+.intro{display:block;margin-bottom:1.6em}
+.intro p{max-width:none;margin:1.15em 0 0;padding-left:0;border:none}
+.intro .btn{margin-top:1.4em}
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{flex-basis:calc((100% - var(--gap))/2)}
+.why,.cta{border-radius:0}
+.why .back{margin-top:18vw}
+.why>div:first-of-type{min-height:71vw;display:flex;flex-direction:column;align-items:start}
+.why h2,.cta h2,.reviews h2{font-size:var(--h2)}
+.why>div>p{max-width:100%;margin-top:44vw}
+.why .glass{grid-template-columns:1fr 1fr}
+.why .glass h3{font-size:1.05rem}
+.glass .icon{font-size:2em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}
+.cols>div,.cols>div+div{padding:0;border:none}
+.marks{grid-template-columns:repeat(4,1fr);gap:18px 4px;margin:2em 0}
+.marks img{width:93%}
+.gallery,.contacts,.reviews,.questions{grid-template-columns:minmax(0,1fr);gap:1rem}
+.gallery a,.gallery a:first-child{min-height:clamp(175px,47vw,260px)}
+.gallery a:first-child .back{mask-image:linear-gradient(#000 35%,transparent)}
+.gallery{margin-bottom:1.25em}
+.fleet>.photo{padding:0 0 1.5em;margin-bottom:1.5em;border-radius:0;background:transparent}
+.fleet>.photo p{max-width:none}
+.fleet .back{position:static;width:100%;mask-image:none;border-radius:var(--r);margin-bottom:1.5em}
+.reviews>div:first-child{border:0;padding:0}
+.reviews article{min-height:14em;padding:1.5em}
+.ratings{gap:2em;margin-bottom:.75em}
+.questions{gap:0}
+.cta{display:block;background:#020911}
+.cta>div{max-width:none;margin:0}
+.cta .form{min-width:0;width:100%}
+.cta .back{height:60vw;top:calc(2rem + 18vw);object-position:center;filter:none;mask-image:linear-gradient(transparent,black 25% 80%,transparent)}
+.cta p{margin:48vw 0 1.5em;max-width:none}
+.contacts iframe{min-height:300px;height:60vw;margin-top:1em}
+}
+@media(max-width:560px){
+.tile{flex-basis:83%;aspect-ratio:1/1.06;padding:1.35em}
+.tile h3{font-size:22px}
+.catalog{grid-template-columns:1fr}
+.catalog .tile{aspect-ratio:1.35}
+.reviews article{flex-basis:90%}
+.why .glass{grid-template-columns:1fr}
+.why .glass>div{display:grid;grid-template-columns:36px 1fr;gap:7px 14px}
+.why .glass h3{margin:0}
+.why .glass .icon{grid-row:span 2}
+.cols{gap:1.25em .9em}
+.cols h3{font-size:clamp(14px,3.8vw,18px)}
+}
+@media(max-width:370px){:root{--h2:7.3vw}.cols{grid-template-columns:1fr}.cols h3{font-size:1.05em}.btn{font-size:14px}}

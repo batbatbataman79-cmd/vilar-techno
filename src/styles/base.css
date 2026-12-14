@@ -10,7 +10,7 @@ button{border:0;background:none;cursor:pointer;padding:0}
 button:active,.btn:active{transform:scale(.97)}
 button:disabled{opacity:.52;cursor:default}
 h1,h2,h3,p,ul,dl,dd{margin:0}
-h1,h2,h3{text-wrap:balance;line-height:1.09;letter-spacing:-.043em;font-weight:260}
+h1,h2,h3{text-wrap:balance;line-height:1.09;letter-spacing:-.043em;font-weight:260;overflow-wrap:anywhere}
 h1,h2{text-transform:uppercase}
 h1{font-size:clamp(36px,4.15vw,80px)}
 h2{font-size:var(--h2)}
@@ -100,12 +100,12 @@ header .logo{width:175px}
 .dropdown{position:static;width:100%;padding:10px 0;margin-bottom:12px;border:0;gap:6px;max-height:none;font-size:14px}
 .columns{grid-template-columns:repeat(3,1fr);gap:30px}
 }
-@media(max-width:720px){
+@media(max-width:760px){
 :root{--pad:40px;--h2:clamp(26px,6.9vw,39px)}
 header{padding:15px 4%;gap:8px}
 header .logo{width:clamp(130px,37vw,162px)}
 .phone{border:0;font-size:17px}
-.phone span,header>.btn{display:none}
+.phone>span:not(.icon),header>.btn{display:none}
 .columns{grid-template-columns:1fr 1fr;gap:26px 15px}
 .columns>div:first-child,.columns>div:last-child{grid-column:span 2}
 .columns .logo{max-width:190px}

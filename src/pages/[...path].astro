@@ -19,7 +19,7 @@ const category=categories.find(c=>c.slug===slug&&root==='uslugi')
 const crumbs=slug?[{title:sections[root],path:root+'/'},...(leaf?[category]:[])]:[]
 const pic=page.pic||category?.pic||({business:'fleet','o-kompanii':'why',avtozapchasti:'parts',zapis:'hero'} as Record<string,string>)[kind]
 const hero=['brand','category','service','business','o-kompanii','offer','work'].includes(kind)
-const metaTitle=kind==='work'?title+' — '+page.title+' в мастерской':kind==='uslugi'?'Услуги автосервиса в Минске':kind==='ceny'?'Цены на ремонт автомобилей в Минске':kind==='marki'?'Обслуживаемые марки автомобилей в Минске':kind==='brand'||category||kind==='offer'||kind==='avtozapchasti'?title+' в Минске':title
+const metaTitle=kind==='work'?'Пример ремонта '+title:kind==='uslugi'?'Услуги автосервиса в Минске':kind==='ceny'?'Цены на ремонт автомобилей в Минске':kind==='marki'?'Обслуживаемые марки автомобилей в Минске':kind==='category'?'Каталог услуг — '+title+' в Минске':kind==='brand'||category||kind==='offer'||kind==='avtozapchasti'?title+' в Минске':title
 const heading=kind==='service'||kind==='work'||kind==='brand'?desc:page.desc
 const topic=brand?.title||title
 const related=(cat:string)=>services.filter(s=>s.cat===cat&&s.path!==path)
@@ -57,12 +57,13 @@ const group=(index:number)=>categories[index]
 {['terms','privacy','requisites'].includes(kind)&&<Legal kind={kind}/>}
 {['category','service','offer','uslugi','kompleksnye-predlozheniya','otzyvy','kontakty'].includes(kind)&&<Blocks kind="cta" context={topic}/>}
 </Shell>
+{kind==='avtozapchasti'&&<datalist id="manufacturers">{brands.map(b=><option data-id={b.slug} value={b.title}/>)}</datalist>}
 <script>
 const brandInput=document.querySelector<HTMLInputElement>('[data-kind=parts] .fields input')
 if(brandInput){
  const brand=new URLSearchParams(location.search).get('brand')
- const match=Array.from(document.querySelectorAll<HTMLAnchorElement>('#sub-marki a')).find(a=>a.pathname.endsWith('/marki/'+brand+'/'))
- if(match)brandInput.value=match.textContent||''
- else if(brand&&/^[a-z-]{2,18}$/.test(brand))brandInput.value=brand.toUpperCase()
+ brandInput.setAttribute('list','manufacturers')
+ const match=Array.from(document.querySelectorAll<HTMLOptionElement>('#manufacturers option')).find(a=>a.dataset.id===brand)
+ if(match)brandInput.value=match.value
 }
 </script>
