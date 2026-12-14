@@ -1,0 +1,40 @@
+---
+import {categories,services,works,url} from '../data/site'
+import {brands} from '../data/brands'
+import Blocks from './Blocks.astro'
+import Listing from './Listing.astro'
+import Button from './Button.astro'
+const {kind}=Astro.props
+const cost=kind==='ceny',cars=kind==='marki'
+const options=cost?categories.map(c=>[c.slug,c.title]):cars?[...new Set(brands.map(b=>b.country))].sort().map(c=>[c,c]):works.map((w,i)=>[i,w.title.split(' ')[0]])
+---
+<div data-filter>
+<div class="filters wrap">
+{(cost||cars)&&<label>{cost?'Название услуги':'Название марки'}<input type="search" placeholder={cost?'Например, замена масла':'Например, БМВ или BMW'}/></label>}
+<label>{cost?'Направление':cars?'Страна':'Марка'}<select><option value="">{cost?'Все категории':cars?'Все страны':'Все марки'}</option>{options.map(([v,t])=><option value={v}>{t}</option>)}</select></label>
+{!cost&&!cars&&<label>Вид работ<select><option value="">Все виды</option>{works.map(w=><option value={w.cat}>{w.desc}</option>)}</select></label>}
+<button class="btn ghost" data-reset>Сбросить</button>
+</div>
+<p class="wrap result" role="status"></p>
+{cost?<div class="wrap">{categories.map(c=><section data-group class="group"><h2><a href={url(c.path)}>{c.title}</a></h2><Listing mode="prices" items={services.filter(s=>s.cat===c.slug)}/></section>)}<div class="actions"><Button label="Индивидуальный расчёт" type="estimate"/></div></div>:<Blocks full kind={cars?'brands':'works'}/>}
+</div>
+<script>
+document.querySelectorAll<HTMLElement>('[data-filter]').forEach(root=>{
+ const query=root.querySelector('input'),filters=Array.from(root.querySelectorAll('select'))
+ const normalize=(s:string)=>s.toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]+/g,' ').trim()
+ const rows=Array.from(root.querySelectorAll<HTMLElement>('[data-item]'))
+ function filter(){
+ const q=normalize(query?.value||'')
+ let total=0
+ rows.forEach(r=>{
+ r.hidden=!normalize(r.dataset.search||'').includes(q)||!filters.every(x=>!x.value||r.dataset.tags?.split(' ').includes(x.value))
+ if(!r.hidden)total++
+ })
+ root.querySelectorAll<HTMLElement>('[data-group]').forEach(g=>g.hidden=!g.querySelector('[data-item]:not([hidden])'))
+ root.querySelector('[role=status]')!.textContent=total?'Найдено: '+total:'Совпадений нет. Измените условия или сбросьте фильтры.'
+ }
+ root.oninput=filter
+ root.querySelector<HTMLElement>('[data-reset]')!.onclick=()=>{if(query)query.value='';filters.forEach(x=>x.value='');filter()}
+ filter()
+})
+</script>

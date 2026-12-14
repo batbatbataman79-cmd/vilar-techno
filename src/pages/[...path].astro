@@ -1,0 +1,68 @@
+---
+import Shell from '../components/Shell.astro'
+import Blocks from '../components/Blocks.astro'
+import Button from '../components/Button.astro'
+import Form from '../components/Form.astro'
+import Catalog from '../components/Catalog.astro'
+import Listing from '../components/Listing.astro'
+import Legal from '../components/Legal.astro'
+import {routes,b2b,autoFaq} from '../data/routes'
+import {categories,services,offers,works,sections,url,img,tel,phone,hours,price} from '../data/site'
+import {brands} from '../data/brands'
+import '../styles/inner.css'
+export function getStaticPaths(){return routes.map(page=>({params:{path:page.path.slice(0,-1)},props:{page}}))}
+const {page}:any=Astro.props
+const {title,kind,desc,path}=page
+const [root,slug,leaf]=path.split('/')
+const brand=brands.find(b=>b.slug===slug&&kind==='brand')
+const category=categories.find(c=>c.slug===slug&&root==='uslugi')
+const crumbs=slug?[{title:sections[root],path:root+'/'},...(leaf?[category]:[])]:[]
+const pic=page.pic||category?.pic||({business:'fleet','o-kompanii':'why',avtozapchasti:'parts',zapis:'hero'} as Record<string,string>)[kind]
+const hero=['brand','category','service','business','o-kompanii','offer','work'].includes(kind)
+const metaTitle=kind==='work'?title+' — '+page.title+' в мастерской':kind==='uslugi'?'Услуги автосервиса в Минске':kind==='ceny'?'Цены на ремонт автомобилей в Минске':kind==='marki'?'Обслуживаемые марки автомобилей в Минске':kind==='brand'||category||kind==='offer'||kind==='avtozapchasti'?title+' в Минске':title
+const heading=kind==='service'||kind==='work'||kind==='brand'?desc:page.desc
+const topic=brand?.title||title
+const related=(cat:string)=>services.filter(s=>s.cat===cat&&s.path!==path)
+const group=(index:number)=>categories[index]
+---
+<Shell title={metaTitle} desc={desc} crumbs={crumbs} path={path} pic={pic||'hero'}>
+<div class:list={['wrap','page-title',{spread:hero}]}>
+<div>{brand&&<img class="brand-icon" src={img('marks/'+brand.slug)} alt=""/>}
+<h1>{title}</h1>
+{kind!=='brand'&&<p>{heading}</p>}
+{brand&&<p>Запись на диагностику, ТО и ремонт {brand.title} в Минске. Подбор запчастей с учётом комплектации.</p>}
+{(category||brand||kind==='offer')&&<div class="actions"><Button context={topic}/><Button ghost type="estimate" context={topic} label={kind==='service'?price(page):'Рассчитать стоимость'}/></div>}
+{kind==='business'&&<Button label="Обсудить обслуживание" href="business/#request"/>}
+</div>
+{hero&&<img class="lead-img" src={img(pic)} alt={brand?'Иллюстрация '+brand.title+' '+brand.model:kind==='work'?title:'Автомобиль и оборудование мастерской'}/>}
+</div>
+{kind==='uslugi'&&<><Blocks kind="services" full/><Blocks kind="faq"/></>}
+{['ceny','marki','raboty'].includes(kind)&&<Catalog kind={kind}/>}
+{kind==='category'&&<><section class="wrap block"><h2>Работы и стоимость</h2><Listing mode="cards" items={related(slug)}/></section>
+<section class="wrap block"><h2>Другие направления</h2><Listing items={[1,2,3].map(i=>group((categories.indexOf(category!)+i)%categories.length))}/></section>
+<Blocks kind="faq" items={autoFaq(title,page.note)}/></>}
+{kind==='service'&&<><section class="wrap block service-copy"><div><h2>До визита</h2><p>{category!.note}</p><p>{category!.desc}</p></div><div class="panel"><h3>Из чего складывается стоимость</h3><p>Мастер оценит объём работ с учётом доступа к узлу. В расчёте в BYN отдельно указывают расходные материалы, детали и работу. Срок и итоговую сумму согласуют после осмотра.</p><Button label="Подобрать запчасти" href="avtozapchasti/"/></div></section>
+<section class="wrap block"><h2>Связанные услуги</h2><Listing items={related(slug).slice(0,5)}/></section></>}
+{brand&&<><section class="wrap block service-copy"><div><h2>Что учесть для {brand.model}</h2><p>{brand.note}</p><p>Для другой модели {brand.title} уточните поколение и модификацию. Изображение носит иллюстративный характер.</p><Button href={'avtozapchasti/?brand='+brand.slug} label="Подобрать запчасти"/></div>
+<div><h3>{group(brand.key).title}</h3><Listing items={related(group(brand.key).slug).slice(0,4)}/></div></section>
+<section class="wrap block"><h2>Направления обслуживания</h2><Listing items={categories}/></section><Blocks kind="cta" context={topic}/></>}
+{kind==='kompleksnye-predlozheniya'&&<div class="wrap program-list">{offers.map((o,i)=><a href={url(o.path)}><span>0{i+1}</span><img src={img(o.pic)} alt=""/><div><h2>{o.title}</h2><p>{o.desc}</p></div></a>)}</div>}
+{kind==='offer'&&<section class="wrap block service-copy"><div><h2>Что входит</h2><p>{page.text}</p><p>Это пример программы. Выбор работ и доступность предложения уточните у мастера.</p></div><Listing items={page.items}/></section>}
+{kind==='work'&&<><section class="wrap case block"><img loading="lazy" src={img(brands[works.findIndex(w=>w.slug===slug)].pic)} alt={'Иллюстрация '+title}/><div>{['Задача','Диагностика','Выполненные работы','Результат'].map((h,i)=><div><h3>{h}</h3><p>{page.steps[i]}</p></div>)}<small>Концептуальный пример. Не является отчётом автосервиса.</small></div></section><section class="wrap block"><h2>По теме</h2><Listing items={[categories.find(c=>c.slug===page.cat),...related(page.cat).slice(0,3)]}/><Button context={title}/></section></>}
+{['avtozapchasti','business','zapis'].includes(kind)&&<section class="wrap block service-copy" id="request"><div>{kind==='avtozapchasti'?<><img class="part-image" src={img('parts')} alt="Запчасти и расходные материалы"/><h2>Детали и установка</h2><p>Для сравнения оригинала и аналогов уточните приоритеты по бюджету и срокам. Если нужен монтаж, отметьте это в форме.</p></>:kind==='business'?<><h2>Автопарк по графику</h2><p>Распределите ТО по пробегам, назначьте ответственного за согласование сметы и объедините закупку деталей с визитом в мастерскую. Условия требуют подтверждения.</p><Listing items={[group(0),group(1),group(3),group(4)]}/></>:<><h2>Связаться с мастером</h2><a class="call" href={tel}>{phone}</a><p>{hours}</p><Button label="Как добраться" href="kontakty/"/></>}</div><Form kind={kind==='avtozapchasti'?'parts':kind==='business'?'biz':'book'}/></section>}
+{kind==='business'&&<Blocks kind="faq" items={b2b}/>}
+{kind==='o-kompanii'&&<><section class="wrap block service-copy"><div><h2>Мастерская</h2><p>В сервисе можно пройти диагностику, заменить масло, проверить тормоза или обсудить ремонт двигателя. В перечне работ есть и автоэлектрика, и обслуживание трансмиссии.</p></div><div><h3>Команда и оборудование</h3><p>Автослесари и автоэлектрик помогают разобраться в причине неисправности. В зависимости от задачи применяют компьютерную диагностику, осмотр на подъёмнике или стендовую проверку генератора.</p><Button href="uslugi/" label="Все услуги"/></div></section><Blocks kind="contacts"/></>}
+{kind==='kontakty'&&<Blocks kind="contacts"/>}
+{kind==='otzyvy'&&<Blocks kind="reviews"/>}
+{['terms','privacy','requisites'].includes(kind)&&<Legal kind={kind}/>}
+{['category','service','offer','uslugi','kompleksnye-predlozheniya','otzyvy','kontakty'].includes(kind)&&<Blocks kind="cta" context={topic}/>}
+</Shell>
+<script>
+const brandInput=document.querySelector<HTMLInputElement>('[data-kind=parts] .fields input')
+if(brandInput){
+ const brand=new URLSearchParams(location.search).get('brand')
+ const match=Array.from(document.querySelectorAll<HTMLAnchorElement>('#sub-marki a')).find(a=>a.pathname.endsWith('/marki/'+brand+'/'))
+ if(match)brandInput.value=match.textContent||''
+ else if(brand&&/^[a-z-]{2,18}$/.test(brand))brandInput.value=brand.toUpperCase()
+}
+</script>
