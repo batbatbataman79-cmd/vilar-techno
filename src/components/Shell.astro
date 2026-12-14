@@ -39,7 +39,7 @@ const groups = [
     <meta name="description" content={desc} />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#010111" />
-    <link rel="icon" href={img("favicon")} />
+    <link rel="icon" type="image/svg+xml" href={url("img/vilar-symbol.svg")} />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={article ? "article" : "website"} />
@@ -80,7 +80,7 @@ const groups = [
     </a>
     <header>
       <a class="logo" href={url()}>
-        <img src={img("logo")} width="306" height="87" alt="VILAR TECHNO" />
+        <img src={url("img/vilar-horizontal.svg")} width="624" height="172" alt="VILAR TECHNO" />
         <small>Независимый концепт</small>
       </a>
       <nav aria-label="Основное меню" id="nav">
@@ -142,7 +142,7 @@ const groups = [
       <div class="columns">
         <div>
           <a href={url()} class="logo">
-            <img src={img("logo")} loading="lazy" width="306" height="87" alt="VILAR TECHNO" />
+            <img src={url("img/vilar-horizontal.svg")} loading="lazy" width="624" height="172" alt="VILAR TECHNO" />
           </a>
           <strong>Автосервис, где всё понятно.</strong>
           <p>

@@ -4,6 +4,7 @@ import { animate } from "motion"
 export function start(layer: HTMLElement) {
   const canvas = layer.querySelector("canvas")!
   const logo = layer.querySelector("img")!
+  const sign = document.querySelector<HTMLImageElement>("header .logo img")!
   const ctx = canvas.getContext("2d", { alpha: false })
   if (!ctx || layer.hidden) {
     layer.hidden = true
@@ -172,10 +173,10 @@ export function start(layer: HTMLElement) {
     box(-3, -5, 0.08, 5, "#5bbcff")
     box(2.92, -5, 0.08, 5, "#5bbcff")
     for (const d of [-1, 1]) glow(d * 3, -4.9, 1.8, "#008dff8f")
-    if (logo.naturalWidth) {
+    if (sign.naturalWidth) {
       c.globalCompositeOperation = "screen"
       const span = Math.min(4, (w * 0.84) / k)
-      c.drawImage(logo, -span / 2, -6 - span * 0.142, span, span * 0.284)
+      c.drawImage(sign, -span / 2, -6 - span * 86 / 624, span, span * 172 / 624)
     }
     c.restore()
   }

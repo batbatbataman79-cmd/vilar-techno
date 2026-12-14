@@ -41,3 +41,7 @@ A perfectly regular 2 by 2 grid contact sheet with four square premium automotiv
 ### Автомобили в высоком разрешении
 
 Для 43 первых экранов и превью ссылок экспортированы версии 808 × 598 из исходных PNG, созданных ImageGen. Использовано локальное двукратное масштабирование [Real-ESRGAN x2plus](https://huggingface.co/huggingworld/onnx-image-models/blob/main/2x-realesrgan-x2plus.onnx) через ONNX Runtime. Детали восстановлены алгоритмически. Файлы public/img/cars-hd в формате WebP весят до 118 КБ каждый. Для миниатюр сохранены исходные WebP.
+
+### Логотип из VILAR_TECHNO_logo_pack_v2.zip
+
+По обновлённому заданию три цветных SVG из архива владельца заменяют прежний логотип из PDF. В public/img сохранены исходные векторные контуры без перерисовки. vilar-horizontal.svg используется в навигации, подвале, на фасаде и в широком финале. vilar-vertical.svg используется в портретном финале заставки. vilar-symbol.svg используется как favicon.

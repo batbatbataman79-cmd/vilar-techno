@@ -216,7 +216,6 @@ header:has(:focus-visible) {
 .logo {
   display: block;
   width: 13.9%;
-  mix-blend-mode: screen;
   flex: none;
   position: relative;
 }
