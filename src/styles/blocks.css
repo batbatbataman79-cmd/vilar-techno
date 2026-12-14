@@ -88,7 +88,17 @@ a.photo .back,
   height: 88%;
   mask-image: linear-gradient(black 58%, transparent);
 }
-.tile h3 {
+.tile-title,
+.gallery-title {
+  text-transform: none;
+  font-weight: 450;
+  font-size: clamp(21px, 1.64vw, 32px);
+}
+.address {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tile .tile-title {
   max-width: 14ch;
   font-size: clamp(18px, 1.56vw, 30px);
   overflow-wrap: anywhere;
@@ -254,7 +264,7 @@ progress::-webkit-progress-value {
   margin-top: 0.3em;
   font-size: 0.86em;
 }
-.gallery h3,
+.gallery .gallery-title,
 .gallery p {
   text-shadow: 0 2px 6px black;
   color: white;
@@ -435,7 +445,7 @@ details p {
   .tile {
     padding: 1em;
   }
-  .tile h3 {
+  .tile .tile-title {
     font-size: clamp(16px, 1.56vw, 21px);
   }
   .reviews article {
@@ -459,7 +469,7 @@ details p {
   .tile {
     flex-basis: calc((100% - var(--gap) * 2) / 3);
   }
-  .tile h3 {
+  .tile .tile-title {
     font-size: clamp(18px, 2.1vw, 22px);
   }
   .catalog {
@@ -490,7 +500,7 @@ details p {
     min-height: 146px;
     padding: 1.2em;
   }
-  .gallery h3 {
+  .gallery .gallery-title {
     font-size: 21px;
   }
   .fleet > .photo p {
@@ -694,7 +704,7 @@ details p {
     aspect-ratio: 1/1.06;
     padding: 1.35em;
   }
-  .tile h3 {
+  .tile .tile-title {
     font-size: 22px;
   }
   .catalog {
@@ -739,5 +749,24 @@ details p {
   }
   .btn {
     font-size: 14px;
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.26s ease,
+      content-visibility 0.26s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
   }
 }

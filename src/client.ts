@@ -99,7 +99,7 @@ all<HTMLFormElement>("form").forEach((f) => {
   }
   restore()
   phone.oninput = () => {
-    let n = phone.value
+    const n = phone.value
       .replace(/\D/g, "")
       .replace(/^(375|80)/, "")
       .slice(0, 9)

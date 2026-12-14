@@ -86,7 +86,7 @@ const map =
       {categories.map((c, i) => (
         <a href={url(c.path)} class="tile">
           <img src={img(c.pic)} loading={full && i < 4 ? "eager" : "lazy"} alt="" />
-          <h3>{c.title}</h3>
+          {full ? <h2 class="tile-title">{c.title}</h2> : <h3 class="tile-title">{c.title}</h3>}
           <Icon name="arrow-up-right" />
         </a>
       ))}
@@ -194,7 +194,7 @@ const map =
       {works.map((w, i) => (
         <a class="photo" data-item data-tags={i + " " + w.cat} href={url(w.path)}>
           <img class="back" loading="lazy" src={img(w.pic)} alt="" />
-          <h3>{w.title}</h3>
+          {full ? <h2 class="gallery-title">{w.title}</h2> : <h3 class="gallery-title">{w.title}</h3>}
           <p>{w.desc}</p>
         </a>
       ))}
@@ -334,7 +334,18 @@ const map =
       <p>Позвоните, чтобы уточнить свободное время и согласовать визит.</p>
       <dl>
         <dt>Адрес</dt>
-        <dd>{address}</dd>
+        <dd>
+          <a
+            class="address"
+            href={
+              "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent(address) +
+              "&query_place_id=ChIJVelAMt3E20YRqlN_CpFCZLY"
+            }
+          >
+            {address}
+          </a>
+        </dd>
         <dt>Телефон</dt>
         <dd>
           <a href={tel}>{phone}</a>

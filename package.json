@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "check:links": "node scripts/static.mjs",
+    "check:widths": "node scripts/widths.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",

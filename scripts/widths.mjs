@@ -4,7 +4,7 @@ import sharp from "sharp"
 import "./serve.mjs"
 const b = await chromium.launch({ channel: "chrome" })
 const p = await b.newPage({ reducedMotion: "reduce" })
-const base = "http://127.0.0.1:" + process.env.PORT + (process.env.BASE_PATH || "/")
+const base = "http://127.0.0.1:" + (process.env.PORT || 4325) + (process.env.BASE_PATH || "/")
 const widths = [1920, 1672, 1440, 1280, 1024, 768, 430, 390, 360, 320]
 await p.route("https://**", (r) => r.abort())
 const errors = []
