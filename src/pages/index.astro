@@ -11,7 +11,7 @@ const steps=[['Запись','Оставьте запрос или позвон�
 <Shell home title="Автосервис в Минске — диагностика, ТО и ремонт автомобилей" desc="Независимый концепт СТО Вилар Техно в Минске. Каталог услуг, подбор запчастей, стоимость ремонта и контакты мастерской.">
 <section class="hero photo">
 <img class="back" fetchpriority="high" src={img('hero')} srcset={img('hero-sm')+' 900w, '+img('hero')+' 1672w'} width="1672" height="941" alt="Графитовый BMW в мастерской"/>
-<div class="word hero-word" aria-hidden="true">VILAR</div>
+<div class="word hero-word" aria-hidden="true">{"VILAR".split("").map(c=><span>{c}</span>)}</div>
 <img class="cut" fetchpriority="high" src={img('hero')} srcset={img('hero-sm')+' 900w, '+img('hero')+' 1672w'} alt=""/>
 <div class="copy"><h1>Автосервис,<br/> где всё понятно</h1><p>Диагностика, ремонт и техническое обслуживание автомобилей в Минске.</p><div class="actions"><Button/><Button type="estimate" label="Узнать стоимость" ghost/></div></div>
 <div class="glass">

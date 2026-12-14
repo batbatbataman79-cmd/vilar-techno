@@ -2,6 +2,6 @@
 import {readFileSync} from "node:fs"
 import {join} from "node:path"
 const {name}=Astro.props
-const raw=readFileSync(join(process.cwd(),'node_modules/@tabler/icons/icons/outline',name+'.svg'),'utf8')
+const raw=readFileSync(join(process.cwd(),'node_modules/@tabler/icons/icons/outline',name+'.svg'),'utf8').replace('class="icon ','class="' )
 ---
 <span class="icon" aria-hidden="true" set:html={raw}/>

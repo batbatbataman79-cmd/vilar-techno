@@ -53,7 +53,7 @@ progress::-webkit-progress-value{background:var(--light)}
 .fleet .back{width:69%;left:auto;mask-image:linear-gradient(to right,transparent,black 16%)}
 .fleet .photo p{max-width:32%;margin-bottom:1.7em}
 .reviews{display:grid;grid-template-columns:36% minmax(0,1fr);gap:4%;align-items:center}
-.reviews h2{font-size:clamp(32px,2.88vw,56px)}
+.reviews h2{font-size:clamp(32px,2.72vw,56px);text-wrap:initial}
 .reviews>div:first-child{border-right:1px solid var(--line);padding-right:10%}
 .reviews article{flex:0 0 calc((100% - 2*var(--gap))/3);padding:1.5em;border:1px solid var(--line);border-radius:20px;font-size:max(.74em,14px);min-height:18em}
 .reviews h3{font-size:1.1em;margin-bottom:.4em}
@@ -66,7 +66,7 @@ details{border-bottom:1px solid var(--line)}
 summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;gap:1rem;font-size:1.12em;padding:1em 0;font-weight:430;letter-spacing:-.03em}
 summary::-webkit-details-marker{display:none}
 details[open] summary{color:var(--light);padding-bottom:.5em}
-details[open] .icon svg path:last-child{display:none}
+details[open] .icon svg path:nth-child(2){display:none}
 details[open]{border-left:3px solid var(--blue);padding-left:.95em}
 details p{padding:0 6% 1.25em 0;font-size:.9em}
 .cta{padding-inline:5%;display:flex;align-items:center;justify-content:space-between;min-height:min(42.65vw,819px)}

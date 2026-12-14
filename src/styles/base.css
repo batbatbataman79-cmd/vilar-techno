@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#010111;--ink:#fafbff;--muted:#c0c6d1;--blue:#0063e7;--light:#51a5ff;--line:#ffffff42;--r:clamp(20px,2vw,38px);--gap:clamp(14px,1.2vw,24px);--pad:clamp(44px,4.35vw,84px);--h2:clamp(32px,3.15vw,61px);font:350 clamp(16px,1.25vw,23px)/1.4 'Montserrat Variable',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+:root{color-scheme:dark;--bg:#010111;--ink:#fafbff;--muted:#c0c6d1;--blue:#0061df;--light:#51a5ff;--line:#ffffff42;--r:clamp(20px,2vw,38px);--gap:clamp(14px,1.2vw,24px);--pad:clamp(44px,4.35vw,84px);--h2:clamp(32px,3.15vw,61px);font:350 clamp(16px,1.25vw,23px)/1.4 'Montserrat Variable',Arial,sans-serif;background:var(--bg);color:var(--ink)}
 body{margin:auto;max-width:1920px;position:relative}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
@@ -28,7 +28,7 @@ img{display:block;width:100%;height:auto;object-fit:cover}
 .btn.ghost{background:#01081055;border-color:currentColor}
 .actions{display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:1.7rem}
 header{display:flex;align-items:center;padding:1.2% 2.5% 1.2% 3.55%;font-size:clamp(14px,1.02vw,20px);font-weight:450;letter-spacing:-.03em;gap:2.6%;z-index:5;position:relative;background:#050e16}
-.home header{position:absolute;inset:0 0 auto;background:transparent}
+.home header:not(:has([aria-expanded=true])){mix-blend-mode:lighten}.home header{position:absolute;inset:0 0 auto;background:transparent}
 .logo{display:block;width:13.9%;mix-blend-mode:screen;flex:none;position:relative}
 .logo small{font-size:clamp(10px,.69vw,14px);position:absolute;top:96%;left:3%;color:var(--muted);letter-spacing:.015em}
 #nav,#nav>div:not(.mobile),.phone{display:flex;align-items:center}
@@ -55,7 +55,7 @@ footer{padding:var(--pad) 0 3%;font-size:clamp(14px,1vw,20px)}
 .legal{margin-top:3em;border-top:1px solid var(--line);padding:1.8em 0;display:flex;flex-wrap:wrap;gap:1em 2em;font-size:.88em}
 .legal span{margin-right:auto}
 .word{white-space:nowrap;line-height:.75;transform-origin:left top;font-weight:200;letter-spacing:-.038em}
-.footer-word{font-size:min(18vw,345.6px);transform:scaleX(1.71);color:#dadce2;width:56%;margin-left:-.3%}
+.footer-word{font-size:min(18vw,345.6px);transform:scaleX(1.86);color:#dadce2;width:56%;margin-left:-.3%}
 dialog{background:transparent;color:inherit;padding:0;border:none;max-width:min(94vw,600px);max-height:90dvh;border-radius:var(--r)}
 dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
 .close{position:absolute;top:14px;right:14px;width:40px;height:40px}
