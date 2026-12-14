@@ -6,7 +6,7 @@ import { brands } from "../data/brands"
 import Button from "./Button.astro"
 import Icon from "./Icon.astro"
 import Form from "./Form.astro"
-const { title, desc, home = false, crumbs = [], pic = "hero", path = "" } = Astro.props
+const { title, desc, home = false, panorama=false, current=title, crumbs = [], pic = "hero", path = "" } = Astro.props
 const absolute = (s: string) => new URL(s, Astro.site).href
 const canonical = absolute(url(path))
 const links = (keys: string[]) => keys.map((k) => ({ path: k + "/", title: sections[k] }))
@@ -35,7 +35,7 @@ const groups = [
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={absolute(img(pic))} />
   </head>
-  <body class:list={{ home }}>
+  <body class:list={{ home, panorama }}>
     <a class="skip" href="#content">
       Перейти к содержанию
     </a>
@@ -94,7 +94,7 @@ const groups = [
           {crumbs.map((c: any) => (
             <a href={url(c.path)}>{c.title}</a>
           ))}
-          <span aria-current="page">{title}</span>
+          <span aria-current="page">{current}</span>
         </nav>
       )}
       <slot />

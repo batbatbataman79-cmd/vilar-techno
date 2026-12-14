@@ -1,0 +1,34 @@
+---
+import {img,url,categories} from '../data/site'
+import {brands} from '../data/brands'
+import silhouettes from '../data/silhouettes.json'
+import Icon from './Icon.astro'
+import Button from './Button.astro'
+import '../styles/brand-hero.css'
+interface Props { brand: (typeof brands)[number] }
+const {brand}=Astro.props
+const {em,roof,line}=silhouettes[brand.slug as keyof typeof silhouettes]
+const isLong=em>6.2
+const feature=categories[brand.key]
+const shortcuts=[
+  ['tool',feature.title,feature.path],
+  ['stack','Подбор запчастей','avtozapchasti/?brand='+brand.slug],
+  ['arrow-down','Все направления','#directions']
+]
+---
+<section class:list={["brand-hero",{ "wide-name":isLong }]} style={`--stretch:${((isLong?5.8:4.71)/em).toFixed(4)};--model-width:${Math.min(51,42+roof*.65)};--roof:${roof};--silhouette:polygon(0 60%,${line},100% 60%,100% 100%,0 100%)`}>
+  <div class="showroom">
+    <img class="bay" src={img('garage')} srcset={img('garage-sm')+' 900w, '+img('garage')+' 1672w'} alt=""/>
+    <img class="model" fetchpriority="high" src={img(brand.pic)} alt={brand.title+' '+brand.model} width="404" height="299"/>
+    <div class="marque" aria-hidden="true">{brand.title}</div>
+    <img class="model silhouette" src={img(brand.pic)} fetchpriority="high" width="404" height="299" alt=""/>
+  </div>
+  <div class="brand-copy">
+    <h1>Обслуживание <br/>{brand.title}</h1>
+    <p>Диагностика, ТО и ремонт {brand.title} в Минске. Подберём запчасти с учётом комплектации.</p>
+    <div class="actions"><Button context={brand.title}/><Button ghost type="estimate" context={brand.title} label="Рассчитать стоимость"/></div>
+  </div>
+  <div class="glass brand-shortcuts">
+    {shortcuts.map(([icon,name,href])=><a href={href.startsWith('#')?href:url(href)}><Icon name={icon}/><span>{name}</span></a>)}
+  </div>
+</section>

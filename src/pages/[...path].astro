@@ -22,6 +22,7 @@ import {
 } from "../data/site"
 import { brands } from "../data/brands"
 import "../styles/inner.css"
+import BrandHero from "../components/BrandHero.astro"
 export function getStaticPaths() {
   return routes.map((page) => ({ params: { path: page.path.slice(0, -1) }, props: { page } }))
 }
@@ -40,7 +41,7 @@ const pic =
       string
     >
   )[kind]
-const hero = ["brand", "category", "service", "business", "o-kompanii", "offer", "work"].includes(kind)
+const hero = ["category", "service", "business", "o-kompanii", "offer", "work"].includes(kind)
 const metaTitle =
   kind === "work"
     ? "Пример ремонта " + title
@@ -55,14 +56,14 @@ const metaTitle =
             : kind === "brand" || category || kind === "offer" || kind === "avtozapchasti"
               ? title + " в Минске"
               : title
-const heading = kind === "service" || kind === "work" || kind === "brand" ? desc : page.desc
+const heading = kind === "service" || kind === "work" ? desc : page.desc
 const topic = brand?.title || title
 const related = (cat: string) => services.filter((s) => s.cat === cat && s.path !== path)
 const group = (index: number) => categories[index]
 ---
 
-<Shell title={metaTitle} desc={desc} crumbs={crumbs} path={path} pic={pic || "hero"}>
-  <div class:list={["wrap", "page-title", { spread: hero }]}>
+<Shell current={brand?.title||title} panorama={!!brand} title={metaTitle} desc={desc} crumbs={crumbs} path={path} pic={pic || "hero"}>
+  {brand?<BrandHero brand={brand}/>:<div class:list={["wrap", "page-title", { spread: hero }]}>
     <div>
       {brand && <img class="brand-icon" src={img("marks/" + brand.slug)} alt="" />}
       <h1>{title}</h1>
@@ -99,7 +100,7 @@ const group = (index: number) => categories[index]
         }
       />
     )}
-  </div>
+  </div>}
   {kind === "uslugi" && (
     <>
       <Blocks kind="services" full />
@@ -162,7 +163,7 @@ const group = (index: number) => categories[index]
           <Listing items={related(group(brand.key).slug).slice(0, 4)} />
         </div>
       </section>
-      <section class="wrap block">
+      <section id="directions" class="wrap block">
         <h2>Направления обслуживания</h2>
         <Listing items={categories} />
       </section>

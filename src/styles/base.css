@@ -187,10 +187,10 @@ header {
   position: relative;
   background: #050e16;
 }
-.home header:not(:has([aria-expanded="true"])) {
+:is(.home,.panorama) header:not(:has([aria-expanded="true"])) {
   mix-blend-mode: lighten;
 }
-.home header {
+:is(.home,.panorama) header {
   position: absolute;
   inset: 0 0 auto;
   background: transparent;
@@ -273,6 +273,24 @@ header .btn {
   gap: 0.6em;
   font-size: max(14px, 0.78rem);
   padding-top: 2rem;
+}
+.panorama .crumbs {
+  position:absolute;
+  z-index:1;
+  top:min(6.6vw,127px);
+  left:4.6%;
+  padding:0;
+  white-space:nowrap;
+  flex-wrap:nowrap;
+  font-size:clamp(13px,.9vw,17px);
+}
+.panorama .crumbs span {overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1050px){
+  .panorama .crumbs{top:91px}
+}
+@media(max-width:760px){
+  .panorama .crumbs{top:87px}
+  .panorama .crumbs a:nth-of-type(3){display:none}
 }
 .crumbs a:after {
   content: "/";
