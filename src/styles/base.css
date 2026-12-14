@@ -131,9 +131,11 @@ img {
   width: 90%;
   margin: auto;
 }
-.parts .back, .part-image {
+.parts .back,
+.part-image {
   mix-blend-mode: lighten;
-  mask-image: linear-gradient(90deg, transparent, #000 5% 94%, transparent),
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5% 94%, transparent),
     linear-gradient(transparent, #000 8% 84%, transparent);
   mask-composite: intersect;
 }
@@ -187,10 +189,10 @@ header {
   position: relative;
   background: #050e16;
 }
-:is(.home,.panorama) header:not(:has([aria-expanded="true"])) {
+:is(.home, .panorama) header:not(:has([aria-expanded="true"])) {
   mix-blend-mode: lighten;
 }
-:is(.home,.panorama) header {
+:is(.home, .panorama) header {
   position: absolute;
   inset: 0 0 auto;
   background: transparent;
@@ -275,22 +277,44 @@ header .btn {
   padding-top: 2rem;
 }
 .panorama .crumbs {
-  position:absolute;
-  z-index:1;
-  top:min(6.6vw,127px);
-  left:4.6%;
-  padding:0;
-  white-space:nowrap;
-  flex-wrap:nowrap;
-  font-size:clamp(13px,.9vw,17px);
+  position: absolute;
+  z-index: 1;
+  top: min(6.6vw, 127px);
+  left: 4.6%;
+  padding: 0;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  font-size: clamp(13px, 0.9vw, 17px);
 }
-.panorama .crumbs span {overflow:hidden;text-overflow:ellipsis}
-@media(max-width:1050px){
-  .panorama .crumbs{top:91px}
+.panorama .crumbs span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-@media(max-width:760px){
-  .panorama .crumbs{top:87px}
-  .panorama .crumbs a:nth-of-type(3){display:none}
+@media (max-width: 1050px) {
+  .panorama .crumbs {
+    top: 91px;
+  }
+}
+@media (max-width: 760px) {
+  .panorama .crumbs {
+    top: 87px;
+  }
+  .panorama .crumbs:has(a:nth-of-type(3)) span {
+    display: none;
+  }
+  .panorama .crumbs a:nth-of-type(3)::after {
+    display: none;
+  }
+  .panorama .crumbs a:nth-of-type(2) {
+    flex-shrink: 0;
+    max-width: 54%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .panorama .crumbs a:nth-of-type(3) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 .crumbs a:after {
   content: "/";
@@ -464,13 +488,20 @@ textarea::placeholder {
     background: #ffffff20;
   }
 }
-@media (max-width: 1200px) {
+@media (min-width: 1051px) {
+  header .phone,
+  header .btn,
+  #nav > div > a {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1400px) {
   #nav {
     gap: 1.45vw;
   }
   header {
     gap: 1.65%;
-    padding: 18px 3%;
+    padding: 14px 3%;
   }
   header .btn {
     padding-inline: 1em;

@@ -1,0 +1,31 @@
+---
+import Button from "./Button.astro"
+import { img } from "../data/site"
+import "../styles/service-hero.css"
+interface Props {
+  title: string
+  description: string
+  estimate: string
+  shot: { src: string; alt: string; scene: boolean }
+}
+const { title, description, estimate, shot } = Astro.props
+---
+
+<section class:list={["service-hero", { "service-scene": shot.scene }]}>
+  <img src={img(shot.src)} width="621" height="621" fetchpriority="high" alt={shot.alt} />
+  <div class="service-lead">
+    <h1
+      class:list={{
+        compact: title.length > 34,
+        longword: title.split(" ").some((word) => word.length >= 16),
+      }}
+    >
+      {title}
+    </h1>
+    <p>{description}</p>
+    <div class="actions">
+      <Button context={title} />
+      <Button context={title} type="estimate" ghost label={estimate} />
+    </div>
+  </div>
+</section>

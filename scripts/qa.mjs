@@ -42,6 +42,7 @@ async function shot(name, fullPage = true) {
   await p.screenshot({ path: "qa/screens/" + name + ".png", fullPage })
 }
 async function test(name, fn) {
+  if (process.env.QA_CASE && process.env.QA_CASE !== name) return
   try {
     await fn()
     done.push(name)
@@ -121,7 +122,8 @@ if (!only.length || only.includes("flow")) {
     await q(".actions [data-open=book]").click()
     assert.equal(await q("dialog[open] [data-subject]").innerText(), "BMW")
     await p.keyboard.press("Escape")
-    await q('a[href*="?brand=bmw"]').click()
+    assert.equal(await q('a[href*="?brand=bmw"]').count(), 2)
+    await q('.brand-shortcuts a[href*="?brand=bmw"]').click()
     await p.waitForURL("**/avtozapchasti/?brand=bmw")
     assert.equal(await q("#request .fields input").first().inputValue(), "BMW")
   })
@@ -199,16 +201,21 @@ if (!only.length || only.includes("shots") || only.includes("refresh")) {
     "requisites/",
     "missing/",
   ]
-  for (const path of only.includes("refresh")
-    ? ["", "kontakty/", "o-kompanii/"]
-    : paths) {
+  for (const path of only.includes("refresh") ? ["", "kontakty/", "o-kompanii/"] : paths) {
     await test("shot " + path, async () => {
       await go(path)
       if (useMap && (await q("iframe").count())) {
-        await q("iframe").evaluate(el=>{el.loading='eager';el.scrollIntoView({block:'center'})})
+        await q("iframe").evaluate((el) => {
+          el.loading = "eager"
+          el.scrollIntoView({ block: "center" })
+        })
         await p.frameLocator("iframe").locator("body").waitFor({ timeout: 15000 })
         await p.waitForTimeout(5000)
-        console.log(path, p.frames().map(f=>f.url().slice(0,35)), (await p.frameLocator("iframe").locator("body").innerText()).slice(0,90))
+        console.log(
+          path,
+          p.frames().map((f) => f.url().slice(0, 35)),
+          (await p.frameLocator("iframe").locator("body").innerText()).slice(0, 90),
+        )
         await p.evaluate(() => scrollTo(0, 0))
       }
       await shot(path.replaceAll("/", "-").replace(/-$/, "") || "home", path !== "ceny/")

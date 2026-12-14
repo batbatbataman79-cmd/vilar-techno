@@ -2,7 +2,7 @@ import { chromium } from "playwright"
 import lighthouse from "lighthouse"
 import fs from "node:fs"
 import "./serve.mjs"
-const folder = "qa/lighthouse"
+const folder = process.env.LH_FOLDER || "qa/lighthouse"
 fs.mkdirSync(folder, { recursive: true })
 const scores = {}
 const port = 9533

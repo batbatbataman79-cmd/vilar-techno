@@ -1,0 +1,147 @@
+.service-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(51vw, 980px);
+  padding: min(13.5vw, 260px) 4.6% min(5vw, 96px);
+  background:
+    radial-gradient(ellipse at 75% 58%, #0a1a34 0%, transparent 55%),
+    linear-gradient(180deg, #050e16, var(--bg));
+}
+.service-hero > img {
+  position: absolute;
+  z-index: -1;
+  width: 47%;
+  height: auto;
+  right: 1.6%;
+  top: 55%;
+  transform: translateY(-50%);
+  mix-blend-mode: lighten;
+  mask-image:
+    linear-gradient(90deg, transparent, black 6% 96%, transparent),
+    linear-gradient(transparent, black 9% 87%, transparent 100%);
+  mask-composite: intersect;
+}
+.service-scene > img {
+  mix-blend-mode: normal;
+  mask-image:
+    linear-gradient(90deg, transparent 4%, #0003 16%, black 35%),
+    linear-gradient(transparent 5%, black 27% 68%, transparent);
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 57%;
+  object-position: 30% center;
+  transform: none;
+}
+.service-lead {
+  width: 52%;
+}
+.service-lead h1 {
+  font-size: clamp(35px, 3.98vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.043em;
+  font-weight: 330;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.service-lead h1.compact {
+  font-size: clamp(32px, 3.43vw, 66px);
+}
+.service-lead p {
+  margin-top: 1.35em;
+  color: #e1e6f0;
+  max-width: 32em;
+}
+.service-lead .btn {
+  font-size: max(14px, 0.89rem);
+  padding: 0 1.65em;
+}
+.service-hero + .block {
+  padding-top: 2.6rem;
+}
+@media (min-width: 1051px) and (max-width: 1230px) {
+  .service-lead .btn {
+    padding: 0 1.2em;
+  }
+}
+@media (max-width: 1050px) {
+  .service-hero {
+    padding-block: 158px 55px;
+  }
+  .service-hero > img {
+    max-height: 85%;
+    object-fit: contain;
+    top: 56%;
+  }
+  .service-scene > img {
+    max-height: none;
+    object-fit: cover;
+    top: 0;
+    width: 54%;
+  }
+  .service-lead {
+    width: 53%;
+  }
+  .service-lead h1,
+  .service-lead h1.compact {
+    font-size: 4vw;
+  }
+  .service-lead .btn {
+    padding-inline: 1.1em;
+  }
+  .service-lead .actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .service-hero {
+    display: block;
+    padding: 108px 5% 1.2rem;
+    background:
+      radial-gradient(ellipse at 60% 40%, #0a1a34 0%, transparent 53%),
+      linear-gradient(180deg, #050e16, var(--bg));
+  }
+  .service-hero > img {
+    position: static;
+    width: clamp(224px, 70vw, 355px);
+    max-height: none;
+    height: auto;
+    margin-inline: auto;
+    transform: none;
+    margin-bottom: 1.35rem;
+  }
+  .service-scene > img {
+    width: 111.11%;
+    height: clamp(224px, 70vw, 355px);
+    margin-left: -5.555%;
+    object-position: center 55%;
+    mask-image: linear-gradient(transparent, black 21% 74%, transparent);
+    margin-bottom: 0.4rem;
+  }
+  .service-lead {
+    width: auto;
+  }
+  .service-lead h1,
+  .service-lead h1.compact {
+    font-size: clamp(25px, 7vw, 41px);
+  }
+  .service-lead p {
+    margin-top: 1em;
+  }
+}
+.service-lead h1.longword {
+  font-size: min(3.2vw, 61px);
+}
+@media (max-width: 760px) {
+  .service-lead h1.longword {
+    font-size: min(6.1vw, 39px);
+  }
+}
+@media (max-width: 360px) {
+  .service-lead h1.compact:not(.longword) {
+    font-size: 7vw;
+  }
+}

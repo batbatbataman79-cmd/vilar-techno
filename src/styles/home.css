@@ -366,7 +366,7 @@
 .parts {
   background: var(--bg);
   padding-inline: 5%;
-  min-height: min(45vw,864px);
+  min-height: min(45vw, 864px);
 }
 .parts .back {
   width: 52%;

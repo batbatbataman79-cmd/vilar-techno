@@ -6,7 +6,16 @@ import { brands } from "../data/brands"
 import Button from "./Button.astro"
 import Icon from "./Icon.astro"
 import Form from "./Form.astro"
-const { title, desc, home = false, panorama=false, current=title, crumbs = [], pic = "hero", path = "" } = Astro.props
+const {
+  title,
+  desc,
+  home = false,
+  panorama = false,
+  current = title,
+  crumbs = [],
+  pic = "hero",
+  path = "",
+} = Astro.props
 const absolute = (s: string) => new URL(s, Astro.site).href
 const canonical = absolute(url(path))
 const links = (keys: string[]) => keys.map((k) => ({ path: k + "/", title: sections[k] }))

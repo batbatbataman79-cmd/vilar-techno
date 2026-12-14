@@ -23,6 +23,8 @@ import {
 import { brands } from "../data/brands"
 import "../styles/inner.css"
 import BrandHero from "../components/BrandHero.astro"
+import ServiceHero from "../components/ServiceHero.astro"
+import { serviceShot } from "../data/service-images"
 export function getStaticPaths() {
   return routes.map((page) => ({ params: { path: page.path.slice(0, -1) }, props: { page } }))
 }
@@ -32,16 +34,17 @@ const [root, slug, leaf] = path.split("/")
 const brand = brands.find((b) => b.slug === slug && kind === "brand")
 const category = categories.find((c) => c.slug === slug && root === "uslugi")
 const crumbs = slug ? [{ title: sections[root], path: root + "/" }, ...(leaf ? [category] : [])] : []
+const shot = category || kind === "offer" ? serviceShot(slug, title) : undefined
 const pic =
+  shot?.src ||
   page.pic ||
-  category?.pic ||
   (
     { business: "fleet", "o-kompanii": "why", avtozapchasti: "parts", zapis: "hero" } as Record<
       string,
       string
     >
   )[kind]
-const hero = ["category", "service", "business", "o-kompanii", "offer", "work"].includes(kind)
+const hero = ["business", "o-kompanii", "work"].includes(kind)
 const metaTitle =
   kind === "work"
     ? "Пример ремонта " + title
@@ -56,51 +59,46 @@ const metaTitle =
             : kind === "brand" || category || kind === "offer" || kind === "avtozapchasti"
               ? title + " в Минске"
               : title
-const heading = kind === "service" || kind === "work" ? desc : page.desc
+const heading = desc
 const topic = brand?.title || title
 const related = (cat: string) => services.filter((s) => s.cat === cat && s.path !== path)
 const group = (index: number) => categories[index]
 ---
 
-<Shell current={brand?.title||title} panorama={!!brand} title={metaTitle} desc={desc} crumbs={crumbs} path={path} pic={pic || "hero"}>
-  {brand?<BrandHero brand={brand}/>:<div class:list={["wrap", "page-title", { spread: hero }]}>
-    <div>
-      {brand && <img class="brand-icon" src={img("marks/" + brand.slug)} alt="" />}
-      <h1>{title}</h1>
-      {kind !== "brand" && <p>{heading}</p>}
-      {brand && (
-        <p>
-          Запись на диагностику, ТО и ремонт {brand.title} в Минске. Подбор запчастей с учётом
-          комплектации.
-        </p>
+<Shell
+  current={brand?.title || title}
+  panorama={!!brand || !!shot}
+  title={metaTitle}
+  desc={desc}
+  crumbs={crumbs}
+  path={path}
+  pic={pic || "hero"}
+>
+  {brand ? (
+    <BrandHero brand={brand} />
+  ) : shot ? (
+    <ServiceHero
+      title={title}
+      description={heading}
+      shot={shot}
+      estimate={kind === "service" ? price(page) : "Рассчитать стоимость"}
+    />
+  ) : (
+    <div class:list={["wrap", "page-title", { spread: hero }]}>
+      <div>
+        <h1>{title}</h1>
+        <p>{heading}</p>
+        {kind === "business" && <Button label="Обсудить обслуживание" href="business/#request" />}
+      </div>
+      {hero && (
+        <img
+          class="lead-img"
+          src={img(pic)}
+          alt={kind === "work" ? title : "Автомобиль и оборудование мастерской"}
+        />
       )}
-      {(category || brand || kind === "offer") && (
-        <div class="actions">
-          <Button context={topic} />
-          <Button
-            ghost
-            type="estimate"
-            context={topic}
-            label={kind === "service" ? price(page) : "Рассчитать стоимость"}
-          />
-        </div>
-      )}
-      {kind === "business" && <Button label="Обсудить обслуживание" href="business/#request" />}
     </div>
-    {hero && (
-      <img
-        class="lead-img"
-        src={img(pic)}
-        alt={
-          brand
-            ? "Иллюстрация " + brand.title + " " + brand.model
-            : kind === "work"
-              ? title
-              : "Автомобиль и оборудование мастерской"
-        }
-      />
-    )}
-  </div>}
+  )}
   {kind === "uslugi" && (
     <>
       <Blocks kind="services" full />
@@ -175,7 +173,7 @@ const group = (index: number) => categories[index]
       {offers.map((o, i) => (
         <a href={url(o.path)}>
           <span>0{i + 1}</span>
-          <img src={img(o.pic)} alt="" />
+          <img src={img(serviceShot(o.slug, o.title).src)} alt="" />
           <div>
             <h2>{o.title}</h2>
             <p>{o.desc}</p>

@@ -29,13 +29,6 @@
   aspect-ratio: 1.55;
   border-radius: var(--r);
 }
-.brand-icon {
-  width: 128px;
-  height: 78px;
-  object-fit: contain;
-  mix-blend-mode: screen;
-  margin-bottom: 1.5em;
-}
 .service-copy,
 .case {
   align-items: start;
