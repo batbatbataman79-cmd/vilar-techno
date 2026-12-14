@@ -1,0 +1,8 @@
+tmp/
+node_modules/
+dist/
+.astro/
+qa/
+.env*
+*.log
+.DS_Store
