@@ -12,3 +12,9 @@
   - row 1 Mazda 6, Ford Focus, Peugeot 508. row 2 Renault Duster, Suzuki Vitara, Seat Leon. row 3 SsangYong Rexton, Jeep Grand Cherokee, Rover 75 sedan. row 4 Dodge Journey, Fiat 500, Dacia Logan.
   - row 1 Lancia Delta, Opel Astra, Chevrolet Cruze. row 2 Citroen C5, Geely Atlas, Chrysler 300C. row 3 Infiniti FX, Lada Vesta, Daewoo Nexia. row 4 Subaru Outback, Alfa Romeo Giulia, Saab 9-3.
   - row 1 Mitsubishi Outlander, Chery Tiggo, Acura MDX. row 2 Land Rover Discovery, Daihatsu Terios, UAZ Patriot. row 3 ZAZ Chance sedan, closeup of a car alternator, closeup of a car transmission. row 4 automotive exhaust muffler, fuel injector, turbocharger.
+
+## Обновление композиции
+
+Встроенный ImageGen, без API. Новый public/img/parts.webp заменяет исходный фрагмент X8. Основа — старое фото деталей.
+
+Extend this product photo into an immaculate square luxury automotive still life. Exactly this set of parts, realistic blue brake caliper and ventilated disk, strut, filters, belt, spark plugs. Reframe with 8% EMPTY navy margin around ALL sides so entire objects inside image, nothing cropped. No lettering whatsoever, remove stray letters and marks in background. Near-black extremely dark navy studio seamless background #010111 including edges, subtle cool blue rim lighting on steel and natural soft reflection fading into very dark navy floor. No line at horizon. No typography or UI.

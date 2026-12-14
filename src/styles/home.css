@@ -240,11 +240,12 @@
   display: grid;
   gap: var(--gap);
   grid-template-columns: 41% 26% 1fr;
-  grid-template-rows: 41% 1fr;
+  grid-template-rows: minmax(min-content, 0.8fr) minmax(min-content, 1fr);
   min-height: min(29vw, 557px);
 }
 .packages a {
   padding: 5%;
+  min-height: min-content;
   border-radius: var(--r);
   border: 1px solid var(--line);
   background: #040b14;
@@ -285,13 +286,15 @@
   align-items: start;
   flex-direction: column;
   padding: 7%;
-  clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
 }
 .packages a:first-child h3 {
   font-size: 2em;
 }
 .packages a:first-child p {
   font-size: 1em;
+}
+.packages a:last-child h3 {
+  max-width: 13ch;
 }
 .packages .btn {
   margin-top: auto;
@@ -315,11 +318,6 @@
 }
 .packages a:nth-child(2) > .icon:last-child {
   right: 2%;
-}
-.packages a:nth-child(3) {
-  margin-left: -13%;
-  padding-left: 13%;
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
 }
 .steps ol {
   list-style: none;
@@ -366,15 +364,15 @@
   max-width: 90%;
 }
 .parts {
+  background: var(--bg);
   padding-inline: 5%;
-  background: #00030a;
+  min-height: min(45vw,864px);
 }
 .parts .back {
-  width: 49%;
+  width: 52%;
   left: auto;
   object-fit: contain;
   object-position: right center;
-  mask-image: linear-gradient(to right, transparent, black 16%);
 }
 .parts > p {
   max-width: 44%;
@@ -498,7 +496,6 @@
   .packages a:last-child {
     padding: 7%;
     margin: 0;
-    clip-path: none;
     grid-column: auto;
     grid-row: auto;
     min-height: 245px;
@@ -676,7 +673,6 @@
     order: 1;
     width: 90%;
     align-self: center;
-    mask-image: none;
   }
 }
 @media (max-width: 370px) {

@@ -176,11 +176,12 @@ all("[data-expand]").forEach(
 all("[data-carousel]").forEach((box) => {
   const track = box.querySelector<HTMLElement>(".track")!
   const [prev, next] = all<HTMLButtonElement>("button", box)
+  const bar = box.querySelector<HTMLProgressElement>("progress")
   function sync() {
+    const limit = track.scrollWidth - track.clientWidth
     prev.disabled = track.scrollLeft <= 1
-    next.disabled = Math.ceil(track.scrollLeft + track.clientWidth) >= track.scrollWidth - 1
-    const bar = box.querySelector<HTMLElement>("progress")
-    if (bar) bar.value = (track.scrollLeft + track.clientWidth) / track.scrollWidth
+    next.disabled = limit - track.scrollLeft <= 1
+    if (bar) bar.value = prev.disabled ? 0 : next.disabled ? 1 : track.scrollLeft / limit
   }
   function move(dir: number) {
     const stride =
