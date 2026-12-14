@@ -1,0 +1,35 @@
+---
+import Shell from '../components/Shell.astro'
+import Icon from '../components/Icon.astro'
+import Button from '../components/Button.astro'
+import Blocks from '../components/Blocks.astro'
+import {offers,popular,price,url,img} from '../data/site'
+import '../styles/home.css'
+const benefits=[['stack','Комплексный подход','От планового ТО до ремонта основных систем.'],['tag','Прозрачная стоимость','Согласование перечня работ и их стоимости.'],['settings','Подбор автозапчастей','Поиск деталей с учётом комплектации.'],['shield-check','Согласование работ','Обсуждение замены деталей до начала ремонта.']]
+const steps=[['Запись','Оставьте запрос или позвоните, чтобы выбрать удобное время.'],['Диагностика','Мастер осмотрит машину и определит причину неисправности.'],['Согласование','Обсудите работы, сроки и стоимость запчастей.'],['Обслуживание','Мастер выполнит согласованные работы и проверит результат.'],['Получение автомобиля','Заберите автомобиль и рекомендации по обслуживанию.']]
+---
+<Shell home title="Автосервис в Минске — диагностика, ТО и ремонт автомобилей" desc="Независимый концепт СТО Вилар Техно в Минске. Каталог услуг, подбор запчастей, стоимость ремонта и контакты мастерской.">
+<section class="hero photo">
+<img class="back" fetchpriority="high" src={img('hero')} srcset={img('hero-sm')+' 900w, '+img('hero')+' 1672w'} width="1672" height="941" alt="Графитовый BMW в мастерской"/>
+<div class="word hero-word" aria-hidden="true">VILAR</div>
+<img class="cut" fetchpriority="high" src={img('hero')} srcset={img('hero-sm')+' 900w, '+img('hero')+' 1672w'} alt=""/>
+<div class="copy"><h1>Автосервис,<br/> где всё понятно</h1><p>Диагностика, ремонт и техническое обслуживание автомобилей в Минске.</p><div class="actions"><Button/><Button type="estimate" label="Узнать стоимость" ghost/></div></div>
+<div class="glass">
+<a href={url('kompleksnye-predlozheniya/')}><Icon name="tool"/>Комплексное<br/> обслуживание</a>
+<a href={url('avtozapchasti/')}><Icon name="stack"/>Подбор<br/> автозапчастей</a>
+<a href={url('uslugi/')}><span>12</span>направлений<br/> обслуживания</a></div>
+</section>
+<section class="wrap block benefits"><h2>Заботимся<br/> об автомобиле.<br/> Ценим ваше время</h2><p>Объединяем диагностику, ремонт и техническое обслуживание в одном месте. Делаем обслуживание автомобиля понятным и удобным.</p>
+<div class="benefit-row"><div><b>12</b><h3>Направлений обслуживания</h3><p>От планового ТО до ремонта основных систем автомобиля.</p></div><div>{benefits.map(([icon,t,p])=><div><Icon name={icon}/><div><h3>{t}</h3><p>{p}</p></div></div>)}</div></div>
+</section>
+<Blocks kind="services"/>
+<section class="wrap block pricing"><div><h2>Понимайте,<br/> за что платите</h2><p>Согласуйте перечень работ, стоимость расходных материалов и сроки до начала обслуживания.</p>
+<div class="actions"><Button label="Смотреть все цены" href="ceny/"/><Button label="Рассчитать стоимость" ghost type="estimate"/></div><p class="note">Итоговая стоимость в BYN зависит от модели автомобиля, объёма работ и выбранных запчастей.</p></div>
+<div class="panel"><h3>Популярные услуги</h3>{popular.map(s=><div class="cost"><a href={url(s.path)}>{s.title}</a><button data-open="estimate" data-context={s.title}>{price(s)}</button></div>)}</div></section>
+<section class="wrap block"><div class="intro"><h2>Обслуживание<br/> под ваши задачи</h2><p>Выберите подходящую ситуацию и спланируйте обслуживание автомобиля.</p></div>
+<div class="packages">{offers.map((o,i)=><a href={url(o.path)} class="photo"><img class="back" loading="lazy" src={img(o.pic)} alt=""/><Icon name={o.icon}/><h3>{o.title}</h3><p>{o.desc}</p>{!i?<span class="btn">Подробнее<Icon name="arrow-right"/></span>:<Icon name="arrow-right"/>}</a>)}</div></section>
+<Blocks kind="why"/>
+<section class="wrap block steps"><h2>От записи до готового<br/> автомобиля</h2><p>Пять шагов от первого звонка до выдачи автомобиля.</p><ol>{steps.map(([t,p],i)=><li><span>0{i+1}</span><h3>{t}</h3><p>{p}</p></li>)}</ol><Button/></section>
+<section class="block parts photo"><img class="back" loading="lazy" src={img('parts')} alt="Амортизатор, фильтры, тормозной диск и свечи"/><h2>Нужные детали<br/> без лишних поисков</h2><p>Подберём запчасти и расходные материалы с учётом марки, модели и комплектации.</p><div class="cols">{[['Индивидуальный подбор','Ищем детали по VIN и характеристикам автомобиля.'],['Оригиналы и аналоги','Сравниваем доступные варианты с учётом бюджета.'],['Подбор и установка','Уточняем сроки поставки и возможность установки.']].map(([t,p])=><div><h3>{t}</h3><p>{p}</p></div>)}</div><Button label="Подобрать запчасти" href="avtozapchasti/"/></section>
+{['brands','works','fleet','reviews','faq','cta','contacts'].map(kind=><Blocks kind={kind}/>)}
+</Shell>
