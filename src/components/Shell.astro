@@ -6,6 +6,7 @@ import { brands } from "../data/brands"
 import Button from "./Button.astro"
 import Icon from "./Icon.astro"
 import Form from "./Form.astro"
+import Intro from "./Intro.astro"
 const {
   title,
   desc,
@@ -73,6 +74,7 @@ const groups = [
     <meta property="og:image" content={absolute(img(pic))} />
   </head>
   <body class:list={{ home, panorama }}>
+    <Intro/>
     <a class="skip" href="#content">
       Перейти к содержанию
     </a>
