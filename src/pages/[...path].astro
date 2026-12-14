@@ -36,6 +36,7 @@ const category = categories.find((c) => c.slug === slug && root === "uslugi")
 const crumbs = slug ? [{ title: sections[root], path: root + "/" }, ...(leaf ? [category] : [])] : []
 const shot = category || kind === "offer" ? serviceShot(slug, title) : undefined
 const pic =
+  (brand && "cars-hd/" + brand.slug) ||
   shot?.src ||
   page.pic ||
   (
