@@ -1,5 +1,6 @@
 import {html,icon,logo,url,link,btn,tool,go,empty,modal,badge,cash,km,photo,date,enter} from './ui'
 import {seed,spec,vehicleName,current,stages,total,pending,art,nowDay} from './model'
+import {load} from './store'
 export const number=suffix=>'+375 (00) 000-00-'+suffix
 export function otp(ui,paint,done,registration=false,initial='00'){
  const send=()=>{ui.code=String(100000+Math.floor(Math.random()*900000));ui.until=Date.now()+120000;ui.error='';paint()}
@@ -31,7 +32,7 @@ export function otp(ui,paint,done,registration=false,initial='00'){
 export function auth({section,login,ui,paint,reason}){
  const reg=section==='register',recover=section==='forgot-password'
  const done=async(phone,name)=>{
- const {load}=await import('./store')
+ 
  try{
  const demo=await load('demo')
  if((demo?.user.phone??'00')===phone){
@@ -59,7 +60,7 @@ export const carImage=(c,studio=false)=>c.photo?html`<img src=${c.photo} alt=${v
 export const facts=c=>html`<div class="facts"><div><strong>${km(c.mileage)}</strong><small>Пробег</small></div><div><strong>${c.plate||'—'}</strong><small>Гос. номер</small></div><div><strong>VIN</strong><small>${c.vin?'••••'+c.vin:'—'}</small></div></div>`
 export function tracker(o){
  if(o.stage===8)return badge(stages[8],'red')
- const steps=[[0,'Принят'],[1,'Диагностика'],...(o.stage===2?[[2,'Смета']]:o.stage===3?[[3,'Запчасти']]:[]),[4,'Ремонт'],[5,'Контроль'],[6,'Готов']]
+ const steps=[[0,'Принят'],[1,'Осмотр'],...(o.stage===2?[[2,'Смета']]:o.stage===3?[[3,'Запчасти']]:[]),[4,'Ремонт'],[5,'Контроль'],[6,'Готов']]
  return html`<ol class="tracker">${steps.map(([k,t])=>html`<li aria-current=${k===o.stage?'step':'false'} class=${k<o.stage?'done':k===o.stage?'now':''}><b>${k<o.stage?icon('check',16):''}</b>${t}</li>`)}</ol>`
 }
 export const servicePanel=(db,c)=>{

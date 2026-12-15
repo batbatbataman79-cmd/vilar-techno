@@ -24,6 +24,7 @@ function guard(){
  logout('Демосеанс истёк. Войдите снова.');return false
 }
 function fail(error){
+ root.querySelector(':scope > main:has(.skeleton)')?.remove()
  close()
  const stale=error instanceof Conflict
  render(html`<main><h1>${stale?'Данные изменились':'Не удалось открыть данные'}</h1>
@@ -56,6 +57,7 @@ async function commit(change,message='',next){
  }catch(e){fail(e)}finally{busy=false}
 }
 function paint(){
+ root.querySelector(':scope > main:has(.skeleton)')?.remove()
  const [raw,query]=location.hash.slice(1).split('?')
  const [section='',id,action,extra]=raw.split('/').filter(Boolean)
  const params=new URLSearchParams(query)

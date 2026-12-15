@@ -19,7 +19,9 @@ async function transact(key,update){
    try {
     result=req.result
     if(update){
+     const previous=result
      result=update(result)
+     if(previous&&result===previous&&update.readExisting)return
      if(result){result.revision=crypto.randomUUID();store.put(result,key)}
      else store.delete(key)
     }
@@ -30,7 +32,7 @@ async function transact(key,update){
  })
 }
 export const load=key=>transact(key)
-export const initialize=(key,seed)=>transact(key,existing=>existing||seed)
+export const initialize=(key,seed)=>transact(key,Object.assign(existing=>existing||seed,{readExisting:true}))
 export const save=(key,revision,change)=>transact(key,data=>{
  if(!data||data.revision!==revision)throw new Conflict()
  const next=change(data)

@@ -44,7 +44,7 @@ export function shell(ctx,section,title,content,menu,alerts,profile){
  <h1>${title}</h1>
  <div class="row tools"><button class="demo" @click=${simulate}>Демо</button>
  <div class="alert">${tool('Уведомления, непрочитанных '+count,'bell',alerts)}${count?html`<b class="count">${count}</b>`:nothing}</div>
- <button class="user" aria-label="Меню профиля" @click=${profile}><span class="avatar">${db.user.name[0]}</span><span>${db.user.name}</span>${icon('chevron-down',18)}</button></div></header>
+ <button class="user" aria-label=${db.user.name[0]+' '+db.user.name+' · Меню профиля'} @click=${profile}><span class="avatar">${db.user.name[0]}</span><span>${db.user.name}</span>${icon('chevron-down',18)}</button></div></header>
  <div id="view">${content}</div></main>
  <nav class="dock">${[0,1,2,3,7].map((k,l)=>html`<a href=${path(nav[k][0])} aria-current=${section===nav[k][0]?'page':nothing}>${icon(nav[k][2])}${['Главная','Гараж','Запись','Заказы','Профиль'][l]}</a>`)}</nav>`
 }
