@@ -17,3 +17,6 @@
 | /404.html | Возврат на главную или в каталог |
 
 Общие элементы — шапка, хлебные крошки, подвал и диалоги. В URL переносятся только известные идентификаторы брендов. Все параметры формы остаются внутри страницы. Фактические URL услуг определены в src/data/services.json. Предварительные соответствия домену vilar.by в URL_MAP.csv.
+
+## Мой гараж
+Единственная статическая страница account/ под BASE_PATH. После #/ доступны login, register, forgot-password, garage, garage/add, garage/:id, garage/:id/edit, bookings, bookings/new, bookings/:id, orders, orders/:id, orders/:id/approval, history, history/:id, recommendations, notifications, profile. Корень показывает главную. Вкладки и фильтры детализации используют параметры фрагмента. Неизвестный маршрут получает экран 404. Публичный sitemap остаётся прежним.

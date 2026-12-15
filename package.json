@@ -14,6 +14,7 @@
     "@fontsource-variable/montserrat": "^5.3.1",
     "@tabler/icons": "^3.58.0",
     "astro": "^7.5.1",
+    "lit-html": "^3.3.3",
     "motion": "^15.0.2",
     "sharp": "^0.35.6"
   },
