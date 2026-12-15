@@ -31,9 +31,13 @@ export function otp(ui,paint,done,registration=false,initial='00'){
 export function auth({section,login,ui,paint,reason}){
  const reg=section==='register',recover=section==='forgot-password'
  const done=async(phone,name)=>{
- if(phone==='00')return login('demo')
  const {load}=await import('./store')
  try{
+ const demo=await load('demo')
+ if((demo?.user.phone??'00')===phone){
+ if(!reg)return login('demo')
+ ui.error='Тестовый номер уже занят.';ui.wait=false;paint();return
+ }
  const existing=await load('new')
  if(reg&&!existing)return login('new',seed(name,phone,true))
  if(existing?.user.phone===phone)return login('new')

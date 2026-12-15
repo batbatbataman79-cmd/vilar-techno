@@ -69,7 +69,7 @@ function paint(){
  const index=nav.findIndex(([s])=>section===s)
  const cars=db.cars.filter(c=>!c.archived)
  const car=cars.find(c=>c.id===(params.get('car')||db.selected))||cars[0]
- const ctx={section,params,id,action,db,cars,car,ui,paint,commit,logout:()=>logout(),simulate:()=>simulation(ctx),
+const ctx={section,params,id,action,db,cars,car,ui,paint,commit,logout:message=>logout(typeof message==='string'?message:''),simulate:()=>simulation(ctx),
  update:(props,selector)=>{Object.assign(ui,props);paint();if(selector)enter(document.querySelector(selector))}}
  const title=['Главная','Мой гараж',id==='new'?'Запись на обслуживание':'Мои записи','Мои заказы','История обслуживания','Рекомендации','Уведомления','Настройки'][index]||'Страница не найдена'
  const invalid=extra||action&&!(index===1&&action==='edit'||index===3&&action==='approval')||id&&![1,2,3,4,6].includes(index)
