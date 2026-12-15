@@ -81,6 +81,8 @@ all("[data-open]").forEach(
     (b.onclick = () => {
       const d = document.getElementById(b.dataset.open!) as HTMLDialogElement
       d.querySelector("[data-subject]")!.textContent = b.dataset.context || ""
+      const link = d.querySelector<HTMLAnchorElement>("[data-account]")
+      if (link) link.hash = "/bookings/new/?service=" + encodeURIComponent(b.dataset.context || "")
       d.showModal()
       enter(d)
     }),

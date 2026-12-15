@@ -15,6 +15,7 @@ const headings: Record<string, string> = {
 <form autocomplete="off" class="form" data-kind={kind} novalidate>
   <h3>{headings[kind]}</h3>
   <p data-subject>{context}</p>
+  {kind === "book" && <a class="garage-link" data-account href={url("account/#/bookings/new/?service="+encodeURIComponent(context))}>Записаться через «Мой гараж»</a>}
   <small>Демо-форма. Используйте вымышленные данные. Ничего не сохраняется и не отправляется.</small>
   {biz && (
     <label>

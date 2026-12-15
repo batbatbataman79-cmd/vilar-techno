@@ -654,3 +654,9 @@ textarea::placeholder {
     scroll-behavior: auto !important;
   }
 }
+
+.garage-link {display:block; color:var(--light); margin-block:.6em; text-decoration:underline}
+.cabinet {display:grid;place-items:center;font-size:1.75em;min-height:44px}
+@media(min-width:1051px){header {gap:1.25%} header .phone {padding-right:1.2%} #nav {gap:1.25vw}}
+@media(min-width:1051px) and (max-width:1220px){header .phone > span:not(.icon){display:none}}
+@media(max-width:1050px){.cabinet{display:none}}
