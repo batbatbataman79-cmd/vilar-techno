@@ -115,11 +115,13 @@ const groups = [
         <div class="mobile">
           <a href={url("zapis/")}>Записаться на сервис</a>
         </div>
+        <div class="mobile"><a href={url("account/")}>Мой гараж</a></div>
       </nav>
       <a href={tel} class="phone" aria-label={"Позвонить " + phone}>
         <span>{phone}</span>
         <Icon name="phone" />
       </a>
+      <a class="cabinet" href={url("account/")} aria-label="Мой гараж" title="Мой гараж"><Icon name="user-circle" /></a>
       <Button />
       <button class="mobile" data-menu aria-controls="nav" aria-expanded="false" aria-label="Меню">
         <Icon name="menu-2" />
@@ -170,6 +172,7 @@ const groups = [
           </a>
           <a href={tel}>{phone}</a>
           <p>{address}</p>
+          <a href={url("account/")}>Мой гараж</a>
           <Button />
         </div>
       </div>

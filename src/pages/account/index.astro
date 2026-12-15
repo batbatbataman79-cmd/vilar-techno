@@ -1,0 +1,21 @@
+---
+import "@fontsource-variable/montserrat"
+import "../../garage/garage.css"
+import { url, img } from "../../data/site"
+import {readFileSync} from "node:fs"
+const names="home car calendar-event stack clock tool bell settings external-link logout arrow-left arrow-right chevron-left chevron-right chevron-down check circle-check circle-x plus circle-plus x menu-2 dots-vertical pencil archive search adjustments-horizontal user user-plus phone lock shield-check info-circle alert-triangle gauge barcode id file-text refresh calendar-check mail trash download photo map-pin bolt player-play rotate-clockwise engine".split(" ")
+const symbols=names.map(name=>readFileSync("node_modules/@tabler/icons/icons/outline/"+name+".svg","utf8").replace(/<svg[\s\S]*?>/,`<symbol id="i-${name}" viewBox="0 0 24 24">`).replace("</svg>","</symbol>")).join("")
+---
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Мой гараж — VILAR TECHNO</title><meta name="robots" content="noindex, nofollow"/>
+<meta name="description" content="Демонстрационный кабинет автовладельца VILAR TECHNO. Гараж, запись и согласование ремонта."/>
+<link rel="canonical" href={new URL(url("account/"),Astro.site)}/><meta property="og:image" content={new URL(img("garage/login"),Astro.site)}/>
+<link rel="icon" href={url("img/vilar-symbol.svg")}/>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" set:html={symbols}/>
+<div id="app"><main><h1>Мой гараж</h1><p class="skeleton">Загрузка кабинета…</p><noscript>Для демоверсии включите JavaScript. <a href={url()}>На основной сайт</a></noscript></main></div>
+<dialog aria-labelledby="modal-heading"></dialog><div role="status" id="toast"></div>
+<script>import "../../garage/app.js"</script>
+</body></html>
