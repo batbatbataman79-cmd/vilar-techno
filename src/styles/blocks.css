@@ -688,7 +688,7 @@ details p {
     filter: none;
     mask-image: linear-gradient(transparent, black 25% 80%, transparent);
   }
-  .cta p {
+  .cta > div > p {
     margin: 48vw 0 1.5em;
     max-width: none;
   }
